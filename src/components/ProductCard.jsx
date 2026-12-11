@@ -10,7 +10,9 @@ export const ProductCard = ({ item }) => {
                     />
                 </div>
                 <div className="mt-6 space-y-2 px-4">
-                    <h2 className="text-xl font-bold text-gray-900">{item.name}</h2>
+                    <h2 className="truncate text-[15px] font-bold text-gray-900" title={item.name}>
+                        {item.name}
+                    </h2>
                     <div className="flex justify-between text-sm">
                         <span className="text-gray-500">Size:</span>
                         <span className="font-medium text-gray-800">{item.size}</span>
@@ -28,7 +30,7 @@ export const ProductCard = ({ item }) => {
 
             <div className="mt-4 px-4">
                 <button className="w-full cursor-pointer rounded-lg bg-lime-200 py-2 text-sm font-semibold text-lime-950 transition-colors duration-200 hover:bg-lime-300 active:bg-lime-400">
-                    Add To Cart
+                    Add to Cart
                 </button>
             </div>
         </div>
