@@ -6,37 +6,51 @@ import { useCart } from "../context/CartContext";
 export default function Cart() {
 
     const navigate = useNavigate();
-    const {state} = useCart();
-    const {cartItems} = state;
+    const { state } = useCart();
+    const { cartItems } = state;
 
     if (cartItems.length === 0) {
         return (
-            <div>
-                <h1>Your Megastore cart is empty.</h1>
-                <button onClick={() => navigate("/")}>Go to Home</button>
+            <div className="mx-auto my-20 flex w-full max-w-md flex-col items-center justify-center rounded-xl bg-white px-6 py-12 text-center shadow-md">
+                <i className="bx bx-cart mb-4 text-6xl text-lime-700"></i>
+                <h1 className="text-xl font-bold text-gray-900">Your Megastore cart is empty.</h1>
+                <p className="mt-2 text-sm text-gray-500">Looks like you haven&apos;t added anything yet.</p>
+                <button
+                    onClick={() => navigate("/")}
+                    className="mt-6 cursor-pointer rounded-lg bg-lime-200 px-6 py-2.5 text-sm font-semibold text-lime-950 transition-colors duration-200 hover:bg-lime-300 active:bg-lime-400"
+                >
+                    Go to Home
+                </button>
             </div>
         )
     }
 
     return (
-        <div>
+        <div className="mx-auto my-10 w-full px-4 xl:w-5/6">
             <div>
-                <div>
-                    <h1 onClick={() => navigate("/")}>Home &gt;</h1>
-                    <h2>Cart</h2>
+                <div className="flex items-center gap-2 text-sm text-gray-500">
+                    <h1
+                        onClick={() => navigate("/")}
+                        className="cursor-pointer transition-colors hover:text-lime-700"
+                    >
+                        Home &gt;
+                    </h1>
+                    <h2 className="font-medium text-gray-900">Cart</h2>
                 </div>
 
-                <h1>YOUR CART</h1>
+                <h1 className="mt-3 text-2xl font-bold tracking-tight text-gray-900 sm:text-3xl">
+                    YOUR CART
+                </h1>
             </div>
-            
-            <div>
-                <div>
+
+            <div className="mt-6 flex flex-col gap-6 lg:flex-row lg:items-start">
+                <div className="flex-1 space-y-4">
                     {cartItems.map((item) => {
-                        <CartItem key={item.id} item={item}/>
+                        return <CartItem key={item.id} item={item} />
                     })}
                 </div>
 
-                <div>
+                <div className="w-full lg:sticky lg:top-6 lg:w-96">
                     <CartSummary />
                 </div>
             </div>

@@ -42,7 +42,7 @@ export const ProductCard = ({ item }) => {
             <div className="mt-4 px-4">
                 <button
                     className="w-full cursor-pointer rounded-lg bg-lime-200 py-2 text-sm font-semibold text-lime-950 transition-colors duration-200 hover:bg-lime-300 active:bg-lime-400"
-                    onClick={() => handleAddToCart()}>
+                    onClick={handleAddToCart}>
                     Add to Cart
                 </button>
             </div>

@@ -15,37 +15,39 @@ export default function CartSummary() {
     const Total = subTotal - discount + deliveryFee;
 
     return (
-        <div>
-            <h1>Order Summary</h1>
+        <div className="rounded-xl bg-white p-6 shadow-md">
+            <h1 className="text-xl font-bold text-gray-900">Order Summary</h1>
 
-            <div>
-                <div>
-                    <p>SubTotal</p>
-                    <p>${subTotal}</p>
+            <div className="mt-5 space-y-3 border-b border-gray-200 pb-4 text-sm">
+                <div className="flex items-center justify-between">
+                    <p className="text-gray-500">SubTotal</p>
+                    <p className="font-medium text-gray-900">${subTotal}</p>
                 </div>
 
-                <div>
-                    <p>Total Items</p>
-                    <p>${totalItems}</p>
+                <div className="flex items-center justify-between">
+                    <p className="text-gray-500">Total Items</p>
+                    <p className="font-medium text-gray-900">{totalItems}</p>
                 </div>
 
-                <div>
-                    <p>Discount (-20%)</p>
-                    <p>${discount}</p>
+                <div className="flex items-center justify-between">
+                    <p className="text-gray-500">Discount (-20%)</p>
+                    <p className="font-medium text-red-500">-${discount.toFixed(2)}</p>
                 </div>
 
-                <div>
-                    <p>Delivery Fee</p>
-                    <p>${deliveryFee}</p>
+                <div className="flex items-center justify-between">
+                    <p className="text-gray-500">Delivery Fee</p>
+                    <p className="font-medium text-gray-900">${deliveryFee}</p>
                 </div>
             </div>
 
-            <div>
-                <p>Total</p>
-                <p>${Total}</p>
+            <div className="mt-4 flex items-center justify-between">
+                <p className="text-base font-bold text-gray-900">Total</p>
+                <p className="text-xl font-bold text-lime-700">${Total.toFixed(2)}</p>
             </div>
 
-            <button>Go to Checkout</button>
+            <button className="mt-6 w-full cursor-pointer rounded-lg bg-lime-200 py-2.5 text-sm font-semibold text-lime-950 transition-colors duration-200 hover:bg-lime-300 active:bg-lime-400">
+                Go to Checkout
+            </button>
         </div>
     )
 }

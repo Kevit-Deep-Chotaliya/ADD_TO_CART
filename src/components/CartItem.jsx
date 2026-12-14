@@ -4,31 +4,49 @@ export default function CartItem({ item }) {
     const { dispatch } = useCart();
 
     return (
-        <div>
-            <div>
-                <img src={item.img} alt={item.name} />
+        <div className="rounded-xl bg-white p-4 shadow-md transition-shadow duration-300 hover:shadow-lg">
+            <div className="flex flex-col gap-4 sm:flex-row sm:items-center">
+                <div className="h-28 w-full shrink-0 overflow-hidden rounded-lg bg-gray-50 sm:w-28">
+                    <img
+                        src={item.img}
+                        alt={item.name}
+                        className="h-full w-full object-contain p-2"
+                    />
+                </div>
 
-                <div>
-                    <div>
-                        <i className="bx bx-trash" onClick={() => dispatch({ type: "REMOVE_FROM_CART", payload: item.id })}></i>
+                <div className="flex flex-1 flex-col justify-between gap-2">
+                    <div className="flex items-start justify-between gap-3">
+                        <h2 className="truncate text-base font-bold text-gray-900" title={item.name}>
+                            {item.name}
+                        </h2>
+                        <i
+                            className="bx bx-trash cursor-pointer text-xl text-gray-400 transition-colors hover:text-red-500"
+                            onClick={() => dispatch({ type: "REMOVE_FROM_CART", payload: item.id })}
+                        ></i>
                     </div>
 
-                    <div>
-                        <span>Size:</span>
-                        <span>{item.size}</span>
+                    <div className="flex gap-2 text-sm">
+                        <span className="text-gray-500">Size:</span>
+                        <span className="font-medium text-gray-800">{item.size}</span>
                     </div>
 
-                    <div>
-                        <span>Color:</span>
-                        <span>{item.color}</span>
+                    <div className="flex gap-2 text-sm">
+                        <span className="text-gray-500">Color:</span>
+                        <span className="font-medium text-gray-800">{item.color}</span>
                     </div>
 
-                    <div>
-                        <h1>${item.price}</h1>
-                        <div>
-                            <i className="bx bx-minus" onClick={() => dispatch({ type: "DECREMENT", payload: item.id })}></i>
-                            <span>{item.quantity}</span>
-                            <i className="bx bx-plus" onClick={() => dispatch({ type: "INCREMENT", payload: item.id})}></i>
+                    <div className="mt-1 flex items-center justify-between">
+                        <h1 className="text-lg font-bold text-lime-700">${item.price}</h1>
+                        <div className="flex items-center gap-3 rounded-full bg-lime-100 px-3 py-1 text-lime-950">
+                            <i
+                                className="bx bx-minus cursor-pointer text-lg transition-colors hover:text-lime-700"
+                                onClick={() => dispatch({ type: "DECREMENT", payload: item.id })}
+                            ></i>
+                            <span className="min-w-4 text-center text-sm font-semibold">{item.quantity}</span>
+                            <i
+                                className="bx bx-plus cursor-pointer text-lg transition-colors hover:text-lime-700"
+                                onClick={() => dispatch({ type: "INCREMENT", payload: item.id })}
+                            ></i>
                         </div>
                     </div>
                 </div>
