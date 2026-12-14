@@ -32,8 +32,12 @@ export default function Cart() {
             <div>
                 <div>
                     {cartItems.map((item) => {
-                        <CartItem key={item.id} item={item} />
+                        <CartItem key={item.id} item={item}/>
                     })}
+                </div>
+
+                <div>
+                    <CartSummary />
                 </div>
             </div>
         </div>

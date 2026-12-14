@@ -1,4 +1,15 @@
+import { useCart } from "../context/CartContext"
+
 export const ProductCard = ({ item }) => {
+
+    const { dispatch } = useCart();
+
+    const handleAddToCart = () => {
+        dispatch({
+            type: "ADD_TO_CART",
+            payload: item,
+        })
+    }
     return (
         <div className="flex w-full flex-col justify-between rounded-xl bg-white py-4 shadow-md transition-shadow duration-300 hover:shadow-lg sm:w-72 xl:h-[30.75rem]">
             <div>
@@ -29,7 +40,9 @@ export const ProductCard = ({ item }) => {
             </div>
 
             <div className="mt-4 px-4">
-                <button className="w-full cursor-pointer rounded-lg bg-lime-200 py-2 text-sm font-semibold text-lime-950 transition-colors duration-200 hover:bg-lime-300 active:bg-lime-400">
+                <button
+                    className="w-full cursor-pointer rounded-lg bg-lime-200 py-2 text-sm font-semibold text-lime-950 transition-colors duration-200 hover:bg-lime-300 active:bg-lime-400"
+                    onClick={() => handleAddToCart()}>
                     Add to Cart
                 </button>
             </div>
