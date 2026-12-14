@@ -6,7 +6,7 @@ import { useCart } from "../context/CartContext";
 export default function Cart() {
 
     const navigate = useNavigate();
-    const { state } = useCart();
+    const { state, dispatch } = useCart();
     const { cartItems } = state;
 
     if (cartItems.length === 0) {
@@ -48,6 +48,16 @@ export default function Cart() {
                     {cartItems.map((item) => {
                         return <CartItem key={item.id} item={item} />
                     })}
+
+                    <div className="flex justify-end">
+                        <button
+                            onClick={() => dispatch({ type: "CLEAR_CART" })}
+                            className="inline-flex cursor-pointer items-center gap-2 rounded-lg border border-red-200 bg-white px-4 py-2 text-sm font-semibold text-red-600 shadow-sm transition-colors duration-200 hover:border-red-300 hover:bg-red-50 active:bg-red-100"
+                        >
+                            <i className="bx bx-trash text-base"></i>
+                            Clear Cart
+                        </button>
+                    </div>
                 </div>
 
                 <div className="w-full lg:sticky lg:top-6 lg:w-96">

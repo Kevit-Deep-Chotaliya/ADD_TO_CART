@@ -65,7 +65,7 @@ export function cartReducer(state, action) {
         case "CLEAR_CART": {
             return {
                 ...state,
-                cart: [],
+                cartItems: [],
             }
         }
         default:
