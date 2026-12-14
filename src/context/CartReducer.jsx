@@ -61,6 +61,13 @@ export function cartReducer(state, action) {
                     item.id !== id),
             }
         }
+
+        case "CLEAR_CART": {
+            return {
+                ...state,
+                cart: [],
+            }
+        }
         default:
             return state;
     }
