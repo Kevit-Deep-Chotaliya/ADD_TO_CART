@@ -11,7 +11,7 @@ export default function Cart() {
 
     if (cartItems.length === 0) {
         return (
-            <div className="mx-auto my-20 flex w-full max-w-md flex-col items-center justify-center rounded-xl bg-white px-6 py-12 text-center shadow-md">
+            <div className="mx-auto my-20 flex w-full max-w-md flex-col items-center justify-center rounded-xl bg-white px-6 py-12 text-center shadow-lg">
                 <i className="bx bx-cart mb-4 text-6xl text-lime-700"></i>
                 <h1 className="text-xl font-bold text-gray-900">Your Megastore cart is empty.</h1>
                 <p className="mt-2 text-sm text-gray-500">Looks like you haven&apos;t added anything yet.</p>
