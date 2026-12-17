@@ -46,8 +46,9 @@ function Register() {
                 );
             }
 
-            alert("Registration successful!");
-            navigate("/login");
+            alert("Registration successful! Please login.");
+
+            navigate("/login", { replace: true });
 
         } catch (err) {
             setError(err.message);
@@ -57,16 +58,25 @@ function Register() {
     };
 
     return (
-        <div className="flex min-h-[80vh] items-center justify-center bg-lime-50 px-4 py-10">
+        <div className="flex min-h-screen flex-col items-center justify-center bg-gradient-to-br from-lime-300 via-lime-100 to-green-200 px-4 py-10">
 
-            <div className="w-full max-w-md rounded-xl bg-white p-8 shadow-md">
+            {/* MegaStore Brand */}
+            <Link
+                to="/login"
+                className="mb-8 text-4xl font-extrabold tracking-tight text-gray-900"
+            >
+                MegaStore<span className="text-lime-700">.</span>
+            </Link>
 
-                <h1 className="mb-2 text-center text-3xl font-bold">
+            {/* Register Form */}
+            <div className="w-full max-w-md rounded-2xl border border-white bg-white/90 p-8 shadow-xl backdrop-blur-sm">
+
+                <h1 className="mb-2 text-center text-3xl font-bold text-gray-900">
                     Create Account
                 </h1>
 
                 <p className="mb-6 text-center text-gray-500">
-                    Join MegaStore and start shopping.
+                    Register to start shopping with MegaStore.
                 </p>
 
                 {error && (
@@ -77,9 +87,10 @@ function Register() {
 
                 <form onSubmit={handleRegister} className="space-y-4">
 
+                    {/* Name */}
                     <div>
-                        <label className="mb-1 block font-medium">
-                            Name
+                        <label className="mb-1 block font-medium text-gray-700">
+                            Full Name
                         </label>
 
                         <input
@@ -88,13 +99,14 @@ function Register() {
                             value={form.name}
                             onChange={handleChange}
                             placeholder="Enter your name"
-                            className="w-full rounded-lg border p-3 outline-none focus:border-lime-600"
+                            className="w-full rounded-lg border border-gray-300 p-3 outline-none focus:border-lime-600 focus:ring-2 focus:ring-lime-200"
                             required
                         />
                     </div>
 
+                    {/* Email */}
                     <div>
-                        <label className="mb-1 block font-medium">
+                        <label className="mb-1 block font-medium text-gray-700">
                             Email
                         </label>
 
@@ -104,13 +116,14 @@ function Register() {
                             value={form.email}
                             onChange={handleChange}
                             placeholder="Enter your email"
-                            className="w-full rounded-lg border p-3 outline-none focus:border-lime-600"
+                            className="w-full rounded-lg border border-gray-300 p-3 outline-none focus:border-lime-600 focus:ring-2 focus:ring-lime-200"
                             required
                         />
                     </div>
 
+                    {/* Password */}
                     <div>
-                        <label className="mb-1 block font-medium">
+                        <label className="mb-1 block font-medium text-gray-700">
                             Password
                         </label>
 
@@ -119,33 +132,40 @@ function Register() {
                             name="password"
                             value={form.password}
                             onChange={handleChange}
-                            placeholder="Create password"
-                            className="w-full rounded-lg border p-3 outline-none focus:border-lime-600"
+                            placeholder="Create a password"
+                            className="w-full rounded-lg border border-gray-300 p-3 outline-none focus:border-lime-600 focus:ring-2 focus:ring-lime-200"
                             required
                         />
                     </div>
 
+                    {/* Submit */}
                     <button
                         type="submit"
                         disabled={loading}
-                        className="w-full rounded-lg bg-lime-600 py-3 font-semibold text-white hover:bg-lime-700 disabled:opacity-60"
+                        className="w-full rounded-lg bg-lime-600 py-3 font-semibold text-white transition hover:bg-lime-700 disabled:opacity-60"
                     >
                         {loading ? "Registering..." : "Register"}
                     </button>
 
                 </form>
 
-                <p className="mt-5 text-center text-sm text-gray-600">
+                <p className="mt-6 text-center text-sm text-gray-600">
                     Already have an account?{" "}
                     <Link
                         to="/login"
-                        className="font-semibold text-lime-700"
+                        className="font-bold text-lime-700 hover:text-lime-900"
                     >
                         Login
                     </Link>
                 </p>
 
             </div>
+
+            {/* Footer */}
+            <p className="mt-6 text-sm text-gray-600">
+                © 2026 MegaStore. All rights reserved.
+            </p>
+
         </div>
     );
 }

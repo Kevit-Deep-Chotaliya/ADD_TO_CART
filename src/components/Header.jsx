@@ -1,33 +1,88 @@
-import { useNavigate } from "react-router-dom"
+import { Link, useNavigate } from "react-router-dom";
 import { useCart } from "../context/CartContext";
 
-
-const Header = () => {
-
+function Header() {
     const navigate = useNavigate();
     const { state } = useCart();
 
-    const totalItems = state.cartItems.reduce((sum, item) => sum + item.quantity, 0);
+    const user = JSON.parse(localStorage.getItem("user") || "null");
+
+    const totalItems = state.cartItems.reduce(
+        (total, item) => total + item.quantity,
+        0
+    );
+
+    const handleLogout = async () => {
+        try {
+            const accessToken = localStorage.getItem("accessToken");
+
+            const response = await fetch(
+                `${import.meta.env.VITE_API_URL}/users/logout`,
+                {
+                    method: "POST",
+                    headers: {
+                        Authorization: `Bearer ${accessToken}`,
+                    },
+                }
+            );
+
+            if (!response.ok) {
+                throw new Error("Logout failed");
+            }
+        } catch (error) {
+            console.error(error);
+        } finally {
+            localStorage.removeItem("accessToken");
+            localStorage.removeItem("refreshToken");
+            localStorage.removeItem("user");
+
+            navigate("/login", { replace: true });
+        }
+    };
 
     return (
-        <header className="w-full bg-lime-200">
-            <div className="mx-auto flex h-22 w-full items-center justify-between px-2 xl:w-5/6">
-                <h2 className="text-2xl font-bold xl:text-3xl">MegaStore</h2>
+        <header className="bg-lime-200">
+            <div className="mx-auto flex min-h-20 items-center justify-between px-4 xl:w-5/6">
 
-                <div
-                    className="relative inline-flex cursor-pointer items-center justify-center"
-                    onClick={() => navigate("/cart")}
-                >
-                    <i className="bx bx-cart rounded-full p-2 text-3xl text-lime-950 transition-colors duration-200 hover:bg-lime-300 hover:text-lime-700 xl:text-4xl"></i>
-                    {totalItems > 0 && (
-                        <span className="pointer-events-none absolute top-0 right-0 flex h-5 min-w-5 items-center justify-center rounded-full bg-lime-700 px-1 text-xs font-bold text-white">
-                            {totalItems}
-                        </span>
-                    )}
+                {/* Logo */}
+                <Link to="/" className="text-2xl font-bold xl:text-3xl">
+                    MegaStore<span className="text-lime-700">.</span>
+                </Link>
+
+                <div className="flex items-center gap-4">
+
+                    {/* User name */}
+                    <span className="hidden font-medium sm:block">
+                        Welcome, {user?.name || "User"}
+                    </span>
+
+                    {/* Cart icon */}
+                    <button
+                        onClick={() => navigate("/cart")}
+                        className="relative"
+                        aria-label="Shopping cart"
+                    >
+                        <i className="bx bx-cart text-3xl text-gray-900 xl:text-4xl"></i>
+
+                        {totalItems > 0 && (
+                            <span className="absolute -right-2 -top-1 flex h-5 min-w-5 items-center justify-center rounded-full bg-lime-700 px-1 text-xs text-white">
+                                {totalItems}
+                            </span>
+                        )}
+                    </button>
+
+                    {/* Logout */}
+                    <button
+                        onClick={handleLogout}
+                        className="rounded-lg bg-lime-700 px-4 py-2 font-semibold text-white hover:bg-lime-800"
+                    >
+                        Logout
+                    </button>
+
                 </div>
             </div>
         </header>
-    )
+    );
 }
 
-export default Header
+export default Header;
