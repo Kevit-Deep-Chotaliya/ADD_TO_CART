@@ -1,22 +1,25 @@
-import { Routes, Route, Navigate, useLocation } from "react-router-dom";
+import { Routes, Route, Navigate } from "react-router-dom";
 import Header from "./components/Header";
 import Home from "./pages/Home";
 import Cart from "./pages/Cart";
 import Login from "./pages/Login";
 import Register from "./pages/Register";
+import { useState } from "react";
 
 function App() {
-  const location = useLocation();
 
-  // Check login status whenever the route changes
-  const isAuthenticated = Boolean(
-    localStorage.getItem("accessToken")
-  );
+  // const isAuthenticated = Boolean(
+  //   localStorage.getItem("accessToken")
+  // );
+
+  const [isAuthenticated, setIsAuthenticated] = useState(() =>
+    Boolean(localStorage.getItem("accessToken"))  
+);
 
   return (
     <div className="min-h-screen">
 
-      {isAuthenticated && <Header />}
+      {isAuthenticated && <Header setIsAuthenticated= {setIsAuthenticated} /> }
 
       <Routes>
 
@@ -25,7 +28,7 @@ function App() {
           element={
             isAuthenticated
               ? <Navigate to="/" replace />
-              : <Login />
+              : <Login setIsAuthenticated= {setIsAuthenticated}/>
           }
         />
 
@@ -34,7 +37,7 @@ function App() {
           element={
             isAuthenticated
               ? <Navigate to="/" replace />
-              : <Register />
+              : <Register setIsAuthenticated= {setIsAuthenticated} />
           }
         />
 

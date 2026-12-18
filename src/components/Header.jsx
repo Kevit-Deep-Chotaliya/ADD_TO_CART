@@ -1,7 +1,7 @@
 import { Link, useNavigate } from "react-router-dom";
 import { useCart } from "../context/CartContext";
 
-function Header() {
+function Header({ setIsAuthenticated }) {
     const navigate = useNavigate();
     const { state } = useCart();
 
@@ -35,6 +35,8 @@ function Header() {
             localStorage.removeItem("accessToken");
             localStorage.removeItem("refreshToken");
             localStorage.removeItem("user");
+
+            setIsAuthenticated(false);
 
             navigate("/login", { replace: true });
         }

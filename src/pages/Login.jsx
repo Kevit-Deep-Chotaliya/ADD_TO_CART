@@ -3,7 +3,7 @@ import { Link, useNavigate } from "react-router-dom";
 
 const API_URL = import.meta.env.VITE_API_URL;
 
-function Login() {
+function Login({ setIsAuthenticated }) {
     const navigate = useNavigate();
 
     const [form, setForm] = useState({
@@ -54,6 +54,8 @@ function Login() {
             }
 
             localStorage.setItem("user", JSON.stringify(data.user));
+
+            setIsAuthenticated(true);
 
             navigate("/", { replace: true });
 
