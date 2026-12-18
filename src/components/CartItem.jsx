@@ -1,7 +1,8 @@
 import { useCart } from "../context/CartContext";
 
 export default function CartItem({ item }) {
-    const { dispatch } = useCart();
+
+    const { updateQuantity, removeItem } = useCart();
 
     return (
         <div className="rounded-xl bg-white p-4 shadow-md transition-shadow duration-300 hover:shadow-lg">
@@ -21,7 +22,7 @@ export default function CartItem({ item }) {
                         </h2>
                         <i
                             className="bx bx-trash cursor-pointer text-xl text-gray-400 transition-colors hover:text-red-500"
-                            onClick={() => dispatch({ type: "REMOVE_FROM_CART", payload: item.id })}
+                            onClick={() => removeItem(item.cartItemId)}
                         ></i>
                     </div>
 
@@ -40,12 +41,18 @@ export default function CartItem({ item }) {
                         <div className="flex items-center gap-3 rounded-full bg-lime-100 px-3 py-1 text-lime-950">
                             <i
                                 className="bx bx-minus cursor-pointer text-lg transition-colors hover:text-lime-700"
-                                onClick={() => dispatch({ type: "DECREMENT", payload: item.id })}
+                                onClick={() => updateQuantity(
+                                    item.cartItemId,
+                                    item.quantity - 1
+                                )}
                             ></i>
                             <span className="min-w-4 text-center text-sm font-semibold">{item.quantity}</span>
                             <i
                                 className="bx bx-plus cursor-pointer text-lg transition-colors hover:text-lime-700"
-                                onClick={() => dispatch({ type: "INCREMENT", payload: item.id })}
+                                onClick={() => updateQuantity(
+                                    item.cartItemId,
+                                    item.quantity + 1
+                                )}
                             ></i>
                         </div>
                     </div>

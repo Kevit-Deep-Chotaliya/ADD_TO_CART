@@ -1,15 +1,17 @@
-import { useCart } from "../context/CartContext"
+import { useCart } from "../context/CartContext";
 
 export const ProductCard = ({ item }) => {
 
-    const { dispatch } = useCart();
+    const { addProduct } = useCart();
 
-    const handleAddToCart = () => {
-        dispatch({
-            type: "ADD_TO_CART",
-            payload: item,
-        })
-    }
+    const handleAddToCart = async () => {
+        try {
+            await addProduct(item.id);
+        } catch (error) {
+            console.error("Unable to add product:", error.message);
+        }
+    };
+
     return (
         <div className="flex w-full flex-col justify-between rounded-xl bg-white py-4 shadow-md transition-shadow duration-300 hover:shadow-lg sm:w-72 xl:h-[30.75rem]">
             <div>

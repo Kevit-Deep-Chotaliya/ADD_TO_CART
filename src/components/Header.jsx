@@ -3,7 +3,7 @@ import { useCart } from "../context/CartContext";
 
 function Header({ setIsAuthenticated }) {
     const navigate = useNavigate();
-    const { state } = useCart();
+    const { state, resetCart } = useCart();
 
     const user = JSON.parse(localStorage.getItem("user") || "null");
 
@@ -32,6 +32,8 @@ function Header({ setIsAuthenticated }) {
         } catch (error) {
             console.error(error);
         } finally {
+            resetCart();
+
             localStorage.removeItem("accessToken");
             localStorage.removeItem("refreshToken");
             localStorage.removeItem("user");

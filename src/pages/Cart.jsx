@@ -6,8 +6,12 @@ import { useCart } from "../context/CartContext";
 export default function Cart() {
 
     const navigate = useNavigate();
-    const { state, dispatch } = useCart();
+    const { state, clearUserCart, isCartLoading } = useCart();
     const { cartItems } = state;
+
+    if (isCartLoading) {
+        return <p className="my-20 text-center">Loading cart...</p>;
+    }
 
     if (cartItems.length === 0) {
         return (
@@ -51,7 +55,7 @@ export default function Cart() {
 
                     <div className="flex justify-end">
                         <button
-                            onClick={() => dispatch({ type: "CLEAR_CART" })}
+                            onClick={clearUserCart}
                             className="inline-flex cursor-pointer items-center gap-2 rounded-lg border border-red-200 bg-white px-4 py-2 text-sm font-semibold text-red-600 shadow-sm transition-colors duration-200 hover:border-red-300 hover:bg-red-50 active:bg-red-100"
                         >
                             <i className="bx bx-trash text-base"></i>

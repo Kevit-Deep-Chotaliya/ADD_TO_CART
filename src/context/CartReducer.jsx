@@ -47,8 +47,8 @@ export function cartReducer(state, action) {
                 ...state,
                 cartItems: state.cartItems.map((item) =>
                     item.id === id
-                        ? {...item, quantity: item.quantity + 1}
-                        : item )
+                        ? { ...item, quantity: item.quantity + 1 }
+                        : item)
             }
         }
 
@@ -57,7 +57,7 @@ export function cartReducer(state, action) {
 
             return {
                 ...state,
-                cartItems: state.cartItems.filter((item) => 
+                cartItems: state.cartItems.filter((item) =>
                     item.id !== id),
             }
         }
@@ -70,6 +70,12 @@ export function cartReducer(state, action) {
         }
         default:
             return state;
+
+        case "SET_CART":
+            return {
+                ...state,
+                cartItems: action.payload,
+            };
     }
 }
 

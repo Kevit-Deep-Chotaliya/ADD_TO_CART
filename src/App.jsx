@@ -5,6 +5,8 @@ import Cart from "./pages/Cart";
 import Login from "./pages/Login";
 import Register from "./pages/Register";
 import { useState } from "react";
+import { useEffect } from "react";
+import { useCart } from "./context/CartContext";
 
 function App() {
 
@@ -13,13 +15,26 @@ function App() {
   // );
 
   const [isAuthenticated, setIsAuthenticated] = useState(() =>
-    Boolean(localStorage.getItem("accessToken"))  
-);
+    Boolean(localStorage.getItem("accessToken"))
+  );
+
+  const { loadCart, resetCart } = useCart();
+
+  useEffect(() => {
+    if (isAuthenticated) {
+      loadCart().catch((error) => {
+        console.error("cart loading failed", error);
+      })
+    }
+    else {
+      resetCart();
+    }
+  },[isAuthenticated, loadCart])
 
   return (
     <div className="min-h-screen">
 
-      {isAuthenticated && <Header setIsAuthenticated= {setIsAuthenticated} /> }
+      {isAuthenticated && <Header setIsAuthenticated={setIsAuthenticated} />}
 
       <Routes>
 
@@ -28,7 +43,7 @@ function App() {
           element={
             isAuthenticated
               ? <Navigate to="/" replace />
-              : <Login setIsAuthenticated= {setIsAuthenticated}/>
+              : <Login setIsAuthenticated={setIsAuthenticated} />
           }
         />
 
@@ -37,7 +52,7 @@ function App() {
           element={
             isAuthenticated
               ? <Navigate to="/" replace />
-              : <Register setIsAuthenticated= {setIsAuthenticated} />
+              : <Register setIsAuthenticated={setIsAuthenticated} />
           }
         />
 
