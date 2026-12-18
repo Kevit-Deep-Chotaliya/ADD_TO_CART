@@ -1,9 +1,11 @@
+import { useNavigate } from "react-router-dom";
 import { useCart } from "../context/CartContext";
 
 export default function CartSummary() {
 
-    const {state} = useCart();
-    const {cartItems} = state;
+    const { state } = useCart();
+    const { cartItems } = state;
+    const navigate = useNavigate();
 
     const totalItems = cartItems.reduce((sum, item) => sum + item.quantity, 0);
 
@@ -45,7 +47,10 @@ export default function CartSummary() {
                 <p className="text-xl font-bold text-lime-700">${Total.toFixed(2)}</p>
             </div>
 
-            <button className="mt-6 w-full cursor-pointer rounded-lg bg-lime-200 py-2.5 text-sm font-semibold text-lime-950 transition-colors duration-200 hover:bg-lime-300 active:bg-lime-400">
+            <button
+                className="mt-6 w-full cursor-pointer rounded-lg bg-lime-200 py-2.5 text-sm font-semibold text-lime-950 transition-colors duration-200 hover:bg-lime-300 active:bg-lime-400"
+                onClick={() => navigate("/checkout")}
+            >
                 Go to Checkout
             </button>
         </div>

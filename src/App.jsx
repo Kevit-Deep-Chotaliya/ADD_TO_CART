@@ -7,6 +7,7 @@ import Register from "./pages/Register";
 import { useState } from "react";
 import { useEffect } from "react";
 import { useCart } from "./context/CartContext";
+import Checkout from "./pages/Checkout";
 
 function App() {
 
@@ -70,6 +71,15 @@ function App() {
           element={
             isAuthenticated
               ? <Cart />
+              : <Navigate to="/login" replace />
+          }
+        />
+
+        <Route
+          path="/checkout"
+          element={
+            isAuthenticated
+              ? <Checkout />
               : <Navigate to="/login" replace />
           }
         />
