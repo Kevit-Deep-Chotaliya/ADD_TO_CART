@@ -22,8 +22,6 @@ const Checkout = () => {
 
     const cartItems = state.cartItems;
 
-    const totalItems = cartItems.reduce((sum, item) => sum + item.quantity, 0);
-
     const subTotal = cartItems.reduce((sum, item) => sum + item.price * item.quantity, 0);
 
     const discount = subTotal * 0.2;
@@ -220,7 +218,71 @@ const Checkout = () => {
                     </div>
 
                     {/* Order Summary */}
+                    <div className="bg-white p-6 rounded-xl shadow-sm h-fit">
+                        <h2 className="text-xl font-bold mb-6">
+                            Order Summary
+                        </h2>
 
+                        <div className="space-y-4">
+                            {cartItems.map((item) => (
+                                <div
+                                    key={item.cartItemId || item.id}
+                                    className="flex justify-between gap-3 text-sm"
+                                >
+
+                                    <span className="text-gray-600">
+                                        {item.name} x {item.quantity}
+                                    </span>
+
+                                    <span className="font-medium">
+                                        ₹{(item.price * item.quantity).toFixed(2)}
+                                    </span>
+
+                                </div>
+                            ))}
+
+                            <hr />
+
+                            <div className="flex justify-between">
+                                <span>SubTotal</span>
+                                <span>₹{subTotal.toFixed(2)}</span>
+                            </div>
+
+                            <div className="flex justify-between text-red-500">
+                                <span>Discount (20%)</span>
+                                <span>-₹{discount.toFixed(2)}</span>
+                            </div>
+
+                            <div className="flex justify-between">
+                                <span>Delivery Fee</span>
+                                <span>₹{deliveryFee}</span>
+                            </div>
+
+                            <hr />
+
+                            <div className="flex justify-between text-lg font-bold">
+                                <span>Total</span>
+                                <span className="text-green-700">
+                                    ₹{Total.toFixed(2)}
+                                </span>
+                            </div>
+                        </div>
+
+                        <button
+                            type="submit"
+                            className="w-full bg-lime-300 hover:bg-lime-400 py-3 rounded-lg font-bold mt-6 transition"
+                        >
+                            Place Order
+                        </button>
+
+                        <button
+                            type="button"
+                            onClick={() => navigate("/cart")}
+                            className="w-full border border-gray-300 py-3 rounded-lg font-semibold mt-3 hover:bg-gray-50"
+                        >
+                            Back to Cart
+                        </button>
+                    </div>
                 </form>
             </div>
         </div>
