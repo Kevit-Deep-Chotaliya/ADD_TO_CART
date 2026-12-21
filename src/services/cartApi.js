@@ -1,16 +1,76 @@
 const API_URL = import.meta.env.VITE_API_URL;
 
-const cartRequest = async (endpoint, options = {}) => {
+// Generate new tokens using refresh token
+const refreshAccessToken = async () => {
+    const refreshToken = localStorage.getItem("refreshToken");
+
+    if (!refreshToken) {
+        throw new Error("Refresh token not found");
+    }
+
+    const response = await fetch(`${API_URL}/users/refresh`, {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json",
+        },
+        body: JSON.stringify({ refreshToken }),
+    });
+
+    const data = await response.json();
+    console.log(data);
+
+    if (!response.ok) {
+        throw new Error(data.message || "Session expired");
+    }
+
+    // Save newly generated tokens
+    localStorage.setItem("accessToken", data.access_token);
+    localStorage.setItem("refreshToken", data.refresh_token);
+
+    return data.access_token;
+};
+
+// Common API request function
+const cartRequest = async (endpoint, options = {}, retry = true) => {
     const token = localStorage.getItem("accessToken");
 
     const response = await fetch(`${API_URL}/cart${endpoint}`, {
         ...options,
         headers: {
             "Content-Type": "application/json",
-            Authorization: `Bearer ${token}`,
             ...options.headers,
+            Authorization: `Bearer ${token}`,
         },
     });
+
+    // If access token expires, refresh it
+    if (response.status === 401 && retry) {
+        try {
+            const newAccessToken = await refreshAccessToken();
+
+            // Retry original request with new token
+            return cartRequest(
+                endpoint,
+                {
+                    ...options,
+                    headers: {
+                        ...options.headers,
+                        Authorization: `Bearer ${newAccessToken}`,
+                    },
+                },
+                false
+            );
+
+        } catch (error) {
+            localStorage.removeItem("accessToken");
+            localStorage.removeItem("refreshToken");
+            localStorage.removeItem("user");
+
+            window.location.href = "/login";
+
+            throw error;
+        }
+    }
 
     const text = await response.text();
     const data = text ? JSON.parse(text) : {};

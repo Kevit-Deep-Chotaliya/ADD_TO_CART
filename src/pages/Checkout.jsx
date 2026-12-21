@@ -38,8 +38,8 @@ const Checkout = () => {
             if (!/^\d*$/.test(value)) return;
         }
 
-        if(name === 'city' || name === 'state') {
-            if(!/^[A-Za-z ]*$/.test(value)) return;
+        if (name === 'city' || name === 'state') {
+            if (!/^[A-Za-z ]*$/.test(value)) return;
         }
 
         setForm({
@@ -90,9 +90,26 @@ const Checkout = () => {
                 <h1 className="text-3xl font-bold mb-2">
                     Checkout
                 </h1>
-                <p className="text-gray-500 mb-8">
-                    Home / Cart / Checkout
-                </p>
+
+                <div className="flex items-center gap-2 text-sm text-gray-500 mb-8 px-1 py-2">
+                    <h1
+                        onClick={() => navigate("/")}
+                        className="cursor-pointer transition-colors hover:text-lime-700"
+                    >
+                        Home &gt;
+                    </h1>
+
+                    <h1
+                        onClick={() => navigate("/cart")}
+                        className="cursor-pointer transition-colors hover:text-lime-700"
+                    >
+                        Cart &gt;
+                    </h1>
+
+                    <h2 className="font-medium text-gray-900">
+                        Checkout
+                    </h2>
+                </div>
 
                 <form
                     onSubmit={handleSubmit}
