@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useCart } from '../context/CartContext';
+import { toast, ToastContainer, Bounce } from "react-toastify";
 
 const Checkout = () => {
 
@@ -30,10 +31,21 @@ const Checkout = () => {
     const Total = subTotal - discount + deliveryFee;
 
     const handleChange = (e) => {
+
+        const { name, value } = e.target;
+
+        if (name === 'phone' || name === 'postalcode') {
+            if (!/^\d*$/.test(value)) return;
+        }
+
+        if(name === 'city' || name === 'state') {
+            if(!/^[A-Za-z ]*$/.test(value)) return;
+        }
+
         setForm({
             ...form,
-            [e.target.name]: e.target.value,
-        });
+            [name]: [value]
+        })
     };
 
     const handleSubmit = (e) => {
@@ -42,7 +54,17 @@ const Checkout = () => {
         console.log("checkout details", form);
         console.log("Order Total", Total);
 
-        alert("Checkout details submitted successfully!!");
+        toast.success('Checkout details submmitted successfully!', {
+            position: "top-right",
+            autoClose: 5000,
+            hideProgressBar: false,
+            closeOnClick: false,
+            pauseOnHover: true,
+            draggable: true,
+            progress: undefined,
+            theme: "light",
+            transition: Bounce,
+        });
     };
 
     if (cartItems.length === 0) {
@@ -93,7 +115,10 @@ const Checkout = () => {
                                     name="fullName"
                                     value={form.fullName}
                                     onChange={handleChange}
+                                    minLength={3}
+                                    pattern="[A-Za-z ]+"
                                     required
+                                    title="Name must contain at least 3 letters"
                                     placeholder="Enter Your Name"
                                     className="w-full border rounded-lg p-3 outline-none focus:border-lime-500"
                                 />
@@ -110,6 +135,7 @@ const Checkout = () => {
                                     value={form.email}
                                     onChange={handleChange}
                                     required
+                                    title="Please enter a valid email address"
                                     placeholder="Enter Your Email"
                                     className="w-full border rounded-lg p-3 outline-none focus:border-lime-500"
                                 />
@@ -124,6 +150,9 @@ const Checkout = () => {
                                     type="text"
                                     name="phone"
                                     value={form.phone}
+                                    pattern="[0-9]{10}"
+                                    maxLength={10}
+                                    title="Phone number must contain exactly 10 digits."
                                     onChange={handleChange}
                                     required
                                     placeholder="Enter Your Phone Number"
@@ -188,8 +217,11 @@ const Checkout = () => {
                                     type="text"
                                     name="postalcode"
                                     value={form.postalcode}
+                                    pattern="[0-9]{6}"
+                                    maxLength={6}
                                     onChange={handleChange}
                                     required
+                                    title="Postal code must contain exactly 6 digits."
                                     placeholder="Enter Your City"
                                     className="w-full border rounded-lg p-3 outline-none focus:border-lime-500"
                                 />
@@ -285,6 +317,20 @@ const Checkout = () => {
                     </div>
                 </form>
             </div>
+
+            <ToastContainer
+                position="top-right"
+                autoClose={5000}
+                hideProgressBar={false}
+                newestOnTop={false}
+                closeOnClick={false}
+                rtl={false}
+                pauseOnFocusLoss
+                draggable
+                pauseOnHover
+                theme="light"
+                transition={Bounce}
+            />
         </div>
     )
 }
