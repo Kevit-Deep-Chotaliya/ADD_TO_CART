@@ -52,6 +52,19 @@ export function cartReducer(state, action) {
             }
         }
 
+        case "UPDATE_QUANTITY" : {
+            const { cartItemId, quantity } = action.payload;
+
+            return {
+                ...state,
+                cartItems: state.cartItems.map((item) => {
+                    item.cartItemId === cartItemId
+                        ? { ...item, quantity }
+                        : item
+                }).filter(item => item.quantity  > 0)
+            };
+        }
+
         case "REMOVE_FROM_CART": {
             const id = action.payload;
 

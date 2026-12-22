@@ -4,6 +4,7 @@ import {
     useReducer,
     useState,
     useCallback,
+    useRef
 } from "react";
 
 import { cartReducer, initialState } from "./CartReducer";
@@ -77,24 +78,39 @@ export function CartProvider({ children }) {
     };
 
     // Update quantity in database
-    const updateQuantity = async (cartItemId, quantity) => {
+    const updateQueue = useRef(Promise.resolve());
+    const updateQuantity =  (cartItemId, quantity) => {
 
-        if (quantity <= 0) {
-            await removeCartItemAPI(cartItemId);
-
-            await loadCart();
-            return;
-        }
-
-        const data = await updateCartQuantityAPI(
-            cartItemId,
-            quantity
-        );
-
+        //update UI Immediately
         dispatch({
-            type: "SET_CART",
-            payload: mapCartItems(data.items),
+            type: "UPDATE_QUANTITY",
+            payload: {
+                cartItemId,
+                quantity
+            }
         });
+
+        //Queue backend updates
+        updateQueue.current = updateQueue.current
+            .catch(() => {})
+            .then(async () => {
+                try {
+                    if (quantity <= 0) {
+                        await removeCartItemAPI(cartItemId);
+                    }
+                    else {
+                        await updateCartQuantityAPI({
+                            cartItemId,
+                            quantity
+                        });
+                    }
+                    await loadCart();
+                }
+                catch(error){
+                    console.error("Cart update failed", error);
+                    await loadCart();
+                }
+            })
     };
 
     // Remove one item
