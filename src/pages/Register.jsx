@@ -52,6 +52,7 @@ function Register() {
 
             navigate("/login", { replace: true });
 
+
         } catch (err) {
             setError(err.message);
         } finally {
