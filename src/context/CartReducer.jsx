@@ -52,16 +52,20 @@ export function cartReducer(state, action) {
             }
         }
 
-        case "UPDATE_QUANTITY" : {
+        case "UPDATE_QUANTITY": {
             const { cartItemId, quantity } = action.payload;
 
             return {
                 ...state,
-                cartItems: state.cartItems.map((item) => {
-                    item.cartItemId === cartItemId
-                        ? { ...item, quantity }
-                        : item
-                }).filter(item => item.quantity  > 0)
+
+                cartItems: state.cartItems
+                    .filter(Boolean)
+                    .map(item =>
+                        item.cartItemId === cartItemId
+                            ? { ...item, quantity }
+                            : item
+                    )
+                    .filter(item => item.quantity > 0)
             };
         }
 
