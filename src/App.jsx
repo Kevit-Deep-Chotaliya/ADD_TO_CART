@@ -8,6 +8,8 @@ import { useState } from "react";
 import { useEffect } from "react";
 import { useCart } from "./context/CartContext";
 import Checkout from "./pages/Checkout";
+import { Bounce, ToastContainer } from "react-toastify";
+import "react-toastify/dist/ReactToastify.css";
 
 function App() {
 
@@ -30,7 +32,7 @@ function App() {
     else {
       resetCart();
     }
-  },[isAuthenticated, loadCart])
+  }, [isAuthenticated, loadCart])
 
   return (
     <div className="min-h-screen">
@@ -85,6 +87,19 @@ function App() {
         />
 
       </Routes>
+      <ToastContainer
+        position="top-right"
+        autoClose={5000}
+        hideProgressBar={false}
+        newestOnTop={false}
+        closeOnClick={false}
+        rtl={false}
+        pauseOnFocusLoss
+        draggable
+        pauseOnHover
+        theme="light"
+        transition={Bounce}
+      />
     </div>
   );
 }

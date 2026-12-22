@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useCart } from '../context/CartContext';
-import { toast, ToastContainer, Bounce } from "react-toastify";
+import { toast } from "react-toastify";
 
 const Checkout = () => {
 
@@ -54,17 +54,7 @@ const Checkout = () => {
         console.log("checkout details", form);
         console.log("Order Total", Total);
 
-        toast.success('Checkout details submmitted successfully!', {
-            position: "top-right",
-            autoClose: 5000,
-            hideProgressBar: false,
-            closeOnClick: false,
-            pauseOnHover: true,
-            draggable: true,
-            progress: undefined,
-            theme: "light",
-            transition: Bounce,
-        });
+        toast.success('Checkout details submmitted successfully!');
     };
 
     if (cartItems.length === 0) {
@@ -334,20 +324,6 @@ const Checkout = () => {
                     </div>
                 </form>
             </div>
-
-            <ToastContainer
-                position="top-right"
-                autoClose={5000}
-                hideProgressBar={false}
-                newestOnTop={false}
-                closeOnClick={false}
-                rtl={false}
-                pauseOnFocusLoss
-                draggable
-                pauseOnHover
-                theme="light"
-                transition={Bounce}
-            />
         </div>
     )
 }

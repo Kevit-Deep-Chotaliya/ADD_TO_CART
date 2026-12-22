@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
+import { toast } from "react-toastify";
 
 const API_URL = import.meta.env.VITE_API_URL;
 
@@ -46,7 +47,8 @@ function Register() {
                 );
             }
 
-            alert("Registration successful! Please login.");
+            // alert("Registration successful! Please login.");
+            toast.success('Registration successful! Please login.');
 
             navigate("/login", { replace: true });
 
@@ -165,7 +167,6 @@ function Register() {
             <p className="mt-6 text-sm text-gray-600">
                 © 2026 MegaStore. All rights reserved.
             </p>
-
         </div>
     );
 }
