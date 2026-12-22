@@ -79,9 +79,10 @@ export function CartProvider({ children }) {
 
     // Update quantity in database
     const updateQueue = useRef(Promise.resolve());
-    const updateQuantity =  (cartItemId, quantity) => {
 
-        //update UI Immediately
+    const updateQuantity = (cartItemId, quantity) => {
+
+        // Update UI immediately
         dispatch({
             type: "UPDATE_QUANTITY",
             payload: {
@@ -90,27 +91,27 @@ export function CartProvider({ children }) {
             }
         });
 
-        //Queue backend updates
+        // Queue backend requests
         updateQueue.current = updateQueue.current
-            .catch(() => {})
+            .catch(() => { })
             .then(async () => {
+
                 try {
                     if (quantity <= 0) {
                         await removeCartItemAPI(cartItemId);
-                    }
-                    else {
-                        await updateCartQuantityAPI({
+                    } else {
+                        await updateCartQuantityAPI(
                             cartItemId,
                             quantity
-                        });
+                        );
                     }
+                } catch (error) {
+                    console.error("Cart update failed:", error);
                     await loadCart();
                 }
-                catch(error){
-                    console.error("Cart update failed", error);
-                    await loadCart();
-                }
-            })
+            });
+
+        return updateQueue.current;
     };
 
     // Remove one item
