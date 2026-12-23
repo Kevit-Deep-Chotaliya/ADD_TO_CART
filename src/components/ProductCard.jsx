@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { useCart } from "../context/CartContext";
+import { getProductImage } from "../utils/productImages";
 
 export const ProductCard = ({ item }) => {
 
@@ -27,7 +28,7 @@ export const ProductCard = ({ item }) => {
             <div>
                 <div className="group h-56 w-full overflow-hidden">
                     <img
-                        src={item.img}
+                        src={getProductImage(item.img)}
                         alt={item.name}
                         className="h-full w-full object-contain p-2 transition-transform duration-300 ease-in-out group-hover:scale-110"
                     />

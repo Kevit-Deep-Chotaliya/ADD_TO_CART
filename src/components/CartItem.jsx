@@ -1,4 +1,5 @@
 import { useCart } from "../context/CartContext";
+import { getProductImage } from "../utils/productImages";
 
 export default function CartItem({ item }) {
 
@@ -9,9 +10,9 @@ export default function CartItem({ item }) {
             <div className="flex flex-col gap-4 sm:flex-row sm:items-center">
                 <div className="h-28 w-full shrink-0 overflow-hidden rounded-lg bg-gray-50 sm:w-28">
                     <img
-                        src={item.img}
+                        src={getProductImage(item.img)}
                         alt={item.name}
-                        className="h-full w-full object-contain p-2"
+                        className="w-24 h-24 object-contain"
                     />
                 </div>
 

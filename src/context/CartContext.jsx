@@ -1,6 +1,5 @@
 import { createContext, useContext, useReducer, useState, useCallback, useRef } from "react";
 import { cartReducer, initialState } from "./CartReducer";
-import { Products } from "../data/Products";
 
 import {
     getCart,
@@ -24,20 +23,12 @@ export function CartProvider({ children }) {
 
     // Convert database cart items into your existing product structure
     const mapCartItems = (items) => {
-        return items.map((cartItem) => {
-            const product = Products.find(
-                (p) => p.id === cartItem.productId
-            );
-
-            if (!product) return null;
-
-            return {
-                ...product,
-                id: product.id,
-                cartItemId: cartItem.id,
-                quantity: cartItem.quantity,
-            };
-        }).filter(Boolean);
+        return items.map((cartItem) => ({
+            ...cartItem.product,
+            id: cartItem.product.id,
+            cartItemId: cartItem.id,
+            quantity: cartItem.quantity,
+        }));
     };
 
     // Load logged-in user's cart
