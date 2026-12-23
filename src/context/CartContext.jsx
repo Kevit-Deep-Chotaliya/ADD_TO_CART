@@ -1,12 +1,4 @@
-import {
-    createContext,
-    useContext,
-    useReducer,
-    useState,
-    useCallback,
-    useRef
-} from "react";
-
+import { createContext, useContext, useReducer, useState, useCallback, useRef } from "react";
 import { cartReducer, initialState } from "./CartReducer";
 import { Products } from "../data/Products";
 
@@ -28,6 +20,7 @@ export function CartProvider({ children }) {
     );
 
     const [isCartLoading, setIsCartLoading] = useState(false);
+    const [Error, setError] = useState("");
 
     // Convert database cart items into your existing product structure
     const mapCartItems = (items) => {
@@ -82,31 +75,43 @@ export function CartProvider({ children }) {
 
     const updateQuantity = (cartItemId, quantity) => {
 
-        // Update UI immediately
-        dispatch({
-            type: "UPDATE_QUANTITY",
-            payload: {
-                cartItemId,
-                quantity
-            }
-        });
-
-        // Queue backend requests
         updateQueue.current = updateQueue.current
             .catch(() => { })
             .then(async () => {
 
                 try {
+                    // First update backend
+                    let data;
+
                     if (quantity <= 0) {
-                        await removeCartItemAPI(cartItemId);
+                        data = await removeCartItemAPI(cartItemId);
                     } else {
-                        await updateCartQuantityAPI(
+                        data = await updateCartQuantityAPI(
                             cartItemId,
                             quantity
                         );
                     }
+
+                    // Update frontend only after backend success
+                    dispatch({
+                        type: "SET_CART",
+                        payload: mapCartItems(data.items),
+                    });
+
+                    setError("");
+
                 } catch (error) {
-                    console.error("Cart update failed:", error);
+
+                    if (error.status === 429) {
+                        setError(
+                            "Please wait before updating your cart."
+                        );
+                        return;
+                    }
+
+                    setError(error.message || "Unable to update cart.");
+
+                    // Restore actual cart data from backend
                     await loadCart();
                 }
             });
@@ -154,6 +159,7 @@ export function CartProvider({ children }) {
                 clearUserCart,
                 resetCart,
                 isCartLoading,
+                Error
             }}
         >
             {children}

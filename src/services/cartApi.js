@@ -76,7 +76,12 @@ const cartRequest = async (endpoint, options = {}, retry = true) => {
     const data = text ? JSON.parse(text) : {};
 
     if (!response.ok) {
-        throw new Error(data.message || "Cart request failed");
+        const error = new Error(
+            data.message || "Cart request failed!"
+        )
+
+        error.status = response.status;
+        throw error;
     }
 
     return data;

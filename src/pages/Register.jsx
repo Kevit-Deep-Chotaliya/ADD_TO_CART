@@ -47,7 +47,6 @@ function Register() {
                 );
             }
 
-            // alert("Registration successful! Please login.");
             toast.success('Registration successful! Please login.');
 
             navigate("/login", { replace: true });

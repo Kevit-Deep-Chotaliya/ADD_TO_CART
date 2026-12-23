@@ -45,7 +45,7 @@ function Header({ setIsAuthenticated }) {
     };
 
     return (
-        <header className="bg-lime-200">
+        <header className="bg-lime-200 sticky top-0 z-10 shadow-sm">
             <div className="mx-auto flex min-h-20 items-center justify-between px-4 xl:w-5/6">
 
                 {/* Logo */}

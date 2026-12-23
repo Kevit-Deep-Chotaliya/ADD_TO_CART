@@ -6,7 +6,7 @@ import { useCart } from "../context/CartContext";
 export default function Cart() {
 
     const navigate = useNavigate();
-    const { state, clearUserCart, isCartLoading } = useCart();
+    const { state, clearUserCart, isCartLoading, Error } = useCart();
     const { cartItems } = state;
 
     if (isCartLoading) {
@@ -45,6 +45,25 @@ export default function Cart() {
                 <h1 className="mt-3 text-2xl font-bold tracking-tight text-gray-900 sm:text-3xl">
                     YOUR CART
                 </h1>
+
+                {Error && (
+                    <div className="mt-3 rounded-lg border border-red-200 bg-red-50 p-3 text-red-700">
+
+                        <p className="flex items-center gap-2 text-sm font-bold">
+                            <span className="flex h-5 w-5 items-center justify-center rounded-full bg-red-600 text-xs text-white">
+                                !
+                            </span>
+                            Too Many Requests!
+                        </p>
+
+                        <hr className="my-2 border-red-200" />
+
+                        <p className="text-xs leading-relaxed">
+                            {Error}
+                        </p>
+
+                    </div>
+                )}
             </div>
 
             <div className="mt-6 flex flex-col gap-6 lg:flex-row lg:items-start">

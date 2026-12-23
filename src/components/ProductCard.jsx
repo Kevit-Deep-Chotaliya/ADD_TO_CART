@@ -1,19 +1,29 @@
+import { useState } from "react";
 import { useCart } from "../context/CartContext";
 
 export const ProductCard = ({ item }) => {
 
     const { addProduct } = useCart();
+    const [cartError, setCartError] = useState("");
 
     const handleAddToCart = async () => {
+        setCartError("");
         try {
             await addProduct(item.id);
         } catch (error) {
-            console.error("Unable to add product:", error.message);
+
+            if (error.status === 429) {
+                setCartError(
+                    "Please wait before adding more items."
+                )
+                return;
+            }
+            setCartError(error.message || "Unable to add product");
         }
     };
 
     return (
-        <div className="flex w-full flex-col justify-between rounded-xl bg-white py-4 shadow-md transition-shadow duration-300 hover:shadow-lg sm:w-72 xl:h-[30.75rem]">
+        <div className="flex w-full min-h-[30.75rem] flex-col justify-between rounded-xl bg-white py-4 shadow-md transition-shadow duration-300 hover:shadow-lg sm:w-72">
             <div>
                 <div className="group h-56 w-full overflow-hidden">
                     <img
@@ -47,6 +57,28 @@ export const ProductCard = ({ item }) => {
                     onClick={handleAddToCart}>
                     Add to Cart
                 </button>
+
+                {cartError && (
+                    <div className="mt-3 rounded-lg border border-red-200 bg-red-50 px-3 py-2.5">
+
+                        <div className="flex items-center gap-2">
+                            <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-red-600 text-xs font-bold text-white">
+                                !
+                            </span>
+
+                            <p className="text-sm font-bold text-red-700">
+                                Too Many Requests!
+                            </p>
+                        </div>
+
+                        <div className="my-2 border-t border-red-200" />
+
+                        <p className="text-xs leading-relaxed text-red-600">
+                            {cartError}
+                        </p>
+
+                    </div>
+                )}
             </div>
         </div>
     )
