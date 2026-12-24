@@ -10,6 +10,8 @@ import { useCart } from "./context/CartContext";
 import Checkout from "./pages/Checkout";
 import { Bounce, ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
+import Footer from "./components/Footer";
+
 
 function App() {
 
@@ -34,59 +36,68 @@ function App() {
     }
   }, [isAuthenticated, loadCart])
 
+
   return (
-    <div className="min-h-screen">
+    <div className="min-h-screen flex flex-col">
 
-      {isAuthenticated && <Header setIsAuthenticated={setIsAuthenticated} />}
+      {isAuthenticated && (
+        <Header setIsAuthenticated={setIsAuthenticated} />
+      )}
 
-      <Routes>
+      <main className="flex-1">
+        <Routes>
 
-        <Route
-          path="/login"
-          element={
-            isAuthenticated
-              ? <Navigate to="/" replace />
-              : <Login setIsAuthenticated={setIsAuthenticated} />
-          }
-        />
+          <Route
+            path="/login"
+            element={
+              isAuthenticated
+                ? <Navigate to="/" replace />
+                : <Login setIsAuthenticated={setIsAuthenticated} />
+            }
+          />
 
-        <Route
-          path="/register"
-          element={
-            isAuthenticated
-              ? <Navigate to="/" replace />
-              : <Register setIsAuthenticated={setIsAuthenticated} />
-          }
-        />
+          <Route
+            path="/register"
+            element={
+              isAuthenticated
+                ? <Navigate to="/" replace />
+                : <Register setIsAuthenticated={setIsAuthenticated} />
+            }
+          />
 
-        <Route
-          path="/"
-          element={
-            isAuthenticated
-              ? <Home />
-              : <Navigate to="/login" replace />
-          }
-        />
+          <Route
+            path="/"
+            element={
+              isAuthenticated
+                ? <Home />
+                : <Navigate to="/login" replace />
+            }
+          />
 
-        <Route
-          path="/cart"
-          element={
-            isAuthenticated
-              ? <Cart />
-              : <Navigate to="/login" replace />
-          }
-        />
+          <Route
+            path="/cart"
+            element={
+              isAuthenticated
+                ? <Cart />
+                : <Navigate to="/login" replace />
+            }
+          />
 
-        <Route
-          path="/checkout"
-          element={
-            isAuthenticated
-              ? <Checkout />
-              : <Navigate to="/login" replace />
-          }
-        />
+          <Route
+            path="/checkout"
+            element={
+              isAuthenticated
+                ? <Checkout />
+                : <Navigate to="/login" replace />
+            }
+          />
 
-      </Routes>
+        </Routes>
+      </main>
+
+      {/* Footer */}
+      {isAuthenticated && <Footer />}
+
       <ToastContainer
         position="top-right"
         autoClose={5000}
@@ -100,8 +111,10 @@ function App() {
         theme="light"
         transition={Bounce}
       />
+
     </div>
   );
+
 }
 
 export default App;

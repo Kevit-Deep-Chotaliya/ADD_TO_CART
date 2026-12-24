@@ -1,9 +1,9 @@
-
 import { ProductCard } from "../components/ProductCard";
 import { getProducts } from "../services/productApi";
 import { getCategories } from "../services/categoryApi";
 
 import { useState, useEffect, useRef, useCallback } from "react";
+import { useSearchParams } from "react-router-dom";
 
 const Home = () => {
     const [search, setSearch] = useState("");
@@ -11,7 +11,18 @@ const Home = () => {
     const [products, setProducts] = useState([]);
     const [categories, setCategories] = useState([]);
 
-    const [selectedCategory, setSelectedCategory] = useState("");
+    const [searchParams, setSearchParams] = useSearchParams();
+
+    const [selectedCategory, setSelectedCategory] = useState(
+        searchParams.get("category") || ""
+    );
+
+    // Sync selected category with URL
+    useEffect(() => {
+        setSelectedCategory(
+            searchParams.get("category") || ""
+        );
+    }, [searchParams]);
 
     const [page, setPage] = useState(1);
     const [hasMore, setHasMore] = useState(true);
@@ -149,7 +160,15 @@ const Home = () => {
 
     // Handle category change
     const handleCategoryChange = (e) => {
-        setSelectedCategory(e.target.value);
+        const categorySlug = e.target.value;
+
+        setSelectedCategory(categorySlug);
+
+        if (categorySlug) {
+            setSearchParams({ category: categorySlug });
+        } else {
+            setSearchParams({});
+        }
     };
 
     return (
