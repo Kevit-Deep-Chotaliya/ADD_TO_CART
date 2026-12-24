@@ -143,7 +143,7 @@ const Home = () => {
                 )}
 
                 {/* End message */}
-                {!hasMore && products.length > 0 && (
+                {!hasMore && products.length > 0 && !search.trim() && (
                     <p className="text-center text-gray-400 py-8">
                         You have reached the end of the products.
                     </p>
