@@ -1,27 +1,85 @@
+
 import { ProductCard } from "../components/ProductCard";
 import { getProducts } from "../services/productApi";
+import { getCategories } from "../services/categoryApi";
+
 import { useState, useEffect, useRef, useCallback } from "react";
 
 const Home = () => {
     const [search, setSearch] = useState("");
+
     const [products, setProducts] = useState([]);
+    const [categories, setCategories] = useState([]);
+
+    const [selectedCategory, setSelectedCategory] = useState("");
+
     const [page, setPage] = useState(1);
     const [hasMore, setHasMore] = useState(true);
+
     const [loading, setLoading] = useState(false);
+    const [categoryLoading, setCategoryLoading] = useState(false);
+
     const [error, setError] = useState("");
+    const [categoryError, setCategoryError] = useState("");
 
     const observerRef = useRef(null);
     const loadingRef = useRef(false);
 
-    const loadProducts = useCallback(async (pageNumber) => {
-        if (loadingRef.current) return;
+    // Identifies the latest product request
+    const requestIdRef = useRef(0);
+
+    // Stores the page that failed, for retry
+    const failedPageRef = useRef(1);
+
+    // Fetch categories
+    useEffect(() => {
+        const fetchCategories = async () => {
+            setCategoryLoading(true);
+            setCategoryError("");
+
+            try {
+                const data = await getCategories();
+                setCategories(data);
+            } catch (err) {
+                console.error("Category fetching error:", err);
+                setCategoryError("Unable to load categories.");
+            } finally {
+                setCategoryLoading(false);
+            }
+        };
+
+        fetchCategories();
+    }, []);
+
+    // Fetch products
+    const loadProducts = useCallback(async (
+        pageNumber,
+        categorySlug = selectedCategory
+    ) => {
+        // Prevent duplicate pagination requests
+        if (pageNumber > 1 && loadingRef.current) return;
+
+        // A new first-page request invalidates previous requests
+        const requestId =
+            pageNumber === 1
+                ? ++requestIdRef.current
+                : requestIdRef.current;
 
         loadingRef.current = true;
         setLoading(true);
         setError("");
 
+        failedPageRef.current = pageNumber;
+
         try {
-            const data = await getProducts(pageNumber, 10);
+            const data = await getProducts(
+                pageNumber,
+                10,
+                categorySlug
+            );
+
+            // Ignore responses from outdated requests
+            if (requestId !== requestIdRef.current) return;
 
             setProducts((previousProducts) =>
                 pageNumber === 1
@@ -31,25 +89,35 @@ const Home = () => {
 
             setPage(pageNumber);
             setHasMore(data.hasMore);
+
         } catch (err) {
+            if (requestId !== requestIdRef.current) return;
+
             console.error("Product fetching error:", err);
             setError("Unable to load products. Please try again.");
-        } finally {
-            loadingRef.current = false;
-            setLoading(false);
-        }
-    }, []);
 
-    // Fetch first page when component loads
+        } finally {
+            if (requestId === requestIdRef.current) {
+                loadingRef.current = false;
+                setLoading(false);
+            }
+        }
+    }, [selectedCategory]);
+
+    // Load first page whenever category changes
     useEffect(() => {
-        loadProducts(1);
-    }, [loadProducts]);
+        setProducts([]);
+        setPage(1);
+        setHasMore(true);
+
+        loadProducts(1, selectedCategory);
+    }, [selectedCategory, loadProducts]);
 
     // Infinite scroll observer
     useEffect(() => {
         const target = observerRef.current;
 
-        if (!target || !hasMore) return;
+        if (!target || !hasMore || loading || error) return;
 
         const observer = new IntersectionObserver(
             (entries) => {
@@ -71,17 +139,25 @@ const Home = () => {
         observer.observe(target);
 
         return () => observer.disconnect();
-    }, [page, hasMore, loadProducts]);
 
-    // Search through loaded products
+    }, [page, hasMore, loading, error, loadProducts]);
+
+    // Search through currently loaded products
     const filteredProducts = products.filter((product) =>
         product.name.toLowerCase().includes(search.toLowerCase())
     );
 
+    // Handle category change
+    const handleCategoryChange = (e) => {
+        setSelectedCategory(e.target.value);
+    };
+
     return (
         <>
-            {/* Search */}
-            <div className="w-full max-w-xl mx-auto my-8 px-4">
+            {/* Search and Category Filter */}
+            <div className="w-full max-w-xl mx-auto my-8 px-4 space-y-4">
+
+                {/* Search */}
                 <input
                     type="text"
                     value={search}
@@ -89,6 +165,35 @@ const Home = () => {
                     placeholder="Search products..."
                     className="w-full border border-gray-300 rounded-xl px-5 py-3 outline-none focus:border-lime-500 focus:ring-2 focus:ring-lime-200"
                 />
+
+                {/* Category Dropdown */}
+                <select
+                    value={selectedCategory}
+                    onChange={handleCategoryChange}
+                    disabled={categoryLoading}
+                    className="w-full border border-gray-300 rounded-xl px-5 py-3 outline-none focus:border-lime-500 focus:ring-2 focus:ring-lime-200 
+                            focus:ring-offset-0 accent-lime-500 bg-white text-gray-700 cursor-pointer"
+                >
+                    <option value="">
+                        All Categories
+                    </option>
+
+                    {categories.map((category) => (
+                        <option
+                            key={category.id}
+                            value={category.slug}
+                            className="bg-white text-gray-700 checked:bg-lime-500"
+                        >
+                            {category.name}
+                        </option>
+                    ))}
+                </select>
+
+                {categoryError && (
+                    <p className="text-sm text-red-500">
+                        {categoryError}
+                    </p>
+                )}
             </div>
 
             {/* Products */}
@@ -96,12 +201,14 @@ const Home = () => {
 
                 {filteredProducts.length > 0 ? (
                     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 justify-items-center">
+
                         {filteredProducts.map((product) => (
                             <ProductCard
                                 key={product.id}
                                 item={product}
                             />
                         ))}
+
                     </div>
                 ) : (
                     !loading && (
@@ -123,14 +230,21 @@ const Home = () => {
                 {/* Error message */}
                 {error && (
                     <div className="text-center py-6">
-                        <p className="text-red-500 mb-3">{error}</p>
+
+                        <p className="text-red-500 mb-3">
+                            {error}
+                        </p>
+
                         <button
-                            onClick={() => loadProducts(page + 1)}
+                            onClick={() =>
+                                loadProducts(failedPageRef.current)
+                            }
                             disabled={loading}
                             className="bg-lime-500 text-white px-5 py-2 rounded-lg"
                         >
                             Try Again
                         </button>
+
                     </div>
                 )}
 
@@ -148,6 +262,7 @@ const Home = () => {
                         You have reached the end of the products.
                     </p>
                 )}
+
             </div>
         </>
     );
