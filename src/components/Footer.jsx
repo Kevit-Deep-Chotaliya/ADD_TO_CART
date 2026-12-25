@@ -149,24 +149,30 @@ const Footer = () => {
                         <ul className="space-y-4 mb-10">
                             {supportLinks.map((link) => (
                                 <li key={link.name}>
-                                    {link.path.startsWith("mailto:") ? (
+                                    {link.name === "Help & Support" ? (
                                         <a
                                             href={link.path}
                                             target="_blank"
                                             rel="noopener noreferrer"
-                                            className="text-sm text-gray-400 hover:text-lime-400 transition-colors"
+                                            className="text-sm text-gray-400 hover:text-lime-400"
                                         >
                                             {link.name}
                                         </a>
-                                    ) : (
+                                    ) : link.name === "Privacy Policy" ||
+                                        link.name === "Terms & Conditions" ? (
                                         <Link
                                             to={link.path}
-                                            target="_blank"
-                                            rel="noopener noreferrer"
-                                            className="text-sm text-gray-400 hover:text-lime-400 transition-colors"
+                                            className="text-sm text-gray-400 hover:text-lime-400"
                                         >
                                             {link.name}
                                         </Link>
+                                    ) : (
+                                        <a
+                                            href={link.path}
+                                            className="text-sm text-gray-400 hover:text-lime-400"
+                                        >
+                                            {link.name}
+                                        </a>
                                     )}
                                 </li>
                             ))}
