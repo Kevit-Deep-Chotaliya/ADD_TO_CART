@@ -174,42 +174,43 @@ const Home = () => {
     return (
         <>
             {/* Search and Category Filter */}
-            <div className="w-full max-w-xl mx-auto my-8 px-4 space-y-4">
+            <div className="w-full max-w-7xl mx-auto my-8 px-6">
 
-                {/* Search */}
-                <input
-                    type="text"
-                    value={search}
-                    onChange={(e) => setSearch(e.target.value)}
-                    placeholder="Search products..."
-                    className="w-full border border-gray-300 rounded-xl px-5 py-3 outline-none focus:border-lime-500 focus:ring-2 focus:ring-lime-200"
-                />
+                <div className="flex items-center justify-center gap-6">
 
-                {/* Category Dropdown */}
-                <select
-                    value={selectedCategory}
-                    onChange={handleCategoryChange}
-                    disabled={categoryLoading}
-                    className="w-full border border-gray-300 rounded-xl px-5 py-3 outline-none focus:border-lime-500 focus:ring-2 focus:ring-lime-200 
-                            focus:ring-offset-0 accent-lime-500 bg-white text-gray-700 cursor-pointer"
-                >
-                    <option value="">
-                        All Categories
-                    </option>
+                    {/* Search Bar - Center */}
+                    <div className="flex-1 max-w-xl">
+                        <input
+                            type="text"
+                            value={search}
+                            onChange={(e) => setSearch(e.target.value)}
+                            placeholder="Search products..."
+                            className="w-full border border-gray-300 rounded-xl px-5 py-3 outline-none focus:border-lime-500 focus:ring-2 focus:ring-lime-200"
+                        />
+                    </div>
 
-                    {categories.map((category) => (
-                        <option
-                            key={category.id}
-                            value={category.slug}
-                            className="bg-white text-gray-700 checked:bg-lime-500"
+                    {/* Category Dropdown - Right */}
+                    <div className="w-52 shrink-0">
+                        <select
+                            value={selectedCategory}
+                            onChange={handleCategoryChange}
+                            disabled={categoryLoading}
+                            className="w-full border border-gray-300 rounded-xl px-4 py-3 outline-none focus:border-lime-500 focus:ring-2 focus:ring-lime-200 bg-white text-gray-700 cursor-pointer"
                         >
-                            {category.name}
-                        </option>
-                    ))}
-                </select>
+                            <option value="">All Categories</option>
+
+                            {categories.map((category) => (
+                                <option key={category.id} value={category.slug}>
+                                    {category.name}
+                                </option>
+                            ))}
+                        </select>
+                    </div>
+
+                </div>
 
                 {categoryError && (
-                    <p className="text-sm text-red-500">
+                    <p className="text-sm text-red-500 mt-2">
                         {categoryError}
                     </p>
                 )}
