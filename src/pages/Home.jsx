@@ -7,6 +7,8 @@ import { useSearchParams } from "react-router-dom";
 
 const Home = () => {
     const [search, setSearch] = useState("");
+    const [showSuggestions, setShowSuggestions] = useState(false);
+    const [activeIndex, setActiveIndex] = useState(-1);
 
     const [products, setProducts] = useState([]);
     const [categories, setCategories] = useState([]);
@@ -158,6 +160,63 @@ const Home = () => {
         product.name.toLowerCase().includes(search.toLowerCase())
     );
 
+    //Get autocomplete suggestions
+    const suggestions = search.trim()
+        ? products.filter((product) =>
+            product.name.toLowerCase().includes(search.trim().toLowerCase())
+        )
+            .slice(0, 5)
+        : [];
+
+    //Handle suggestion selection
+    const handleSuggestionClick = (product) => {
+        setSearch(product.name);
+        setShowSuggestions(false);
+        setActiveIndex(-1);
+    }
+
+    const handleKeyDown = (e) => {
+        if (!showSuggestions || suggestions.length === 0) {
+            if (e.key === 'ArrowDown' && search.trim()) {
+                setShowSuggestions(true);
+            }
+            return;
+        }
+
+        if (e.key === 'ArrowDown') {
+            e.preventDefault();
+
+            setActiveIndex((prevIndex) =>
+                prevIndex < suggestions.length - 1
+                    ? prevIndex + 1
+                    : 0
+            );
+        }
+
+        else if (e.key === 'ArrowUp') {
+            e.preventDefault();
+
+            setActiveIndex((prevIndex) =>
+                prevIndex > 0
+                    ? prevIndex - 1
+                    : suggestions.length - 1
+            );
+        }
+
+        else if (e.key === "Enter") {
+            e.preventDefault();
+
+            if (activeIndex >= 0) {
+                handleSuggestionClick(suggestions[activeIndex]);
+            }
+        }
+
+        else if (e.key === "Escape") {
+            setShowSuggestions(false);
+            setActiveIndex(-1);
+        }
+    }
+
     // Handle category change
     const handleCategoryChange = (e) => {
         const categorySlug = e.target.value;
@@ -178,7 +237,7 @@ const Home = () => {
 
                 <div className="flex items-center justify-center gap-6">
 
-                    {/* Search Bar - Center */}
+                    {/* Search Bar - Center
                     <div className="flex-1 max-w-xl">
                         <input
                             type="text"
@@ -187,6 +246,58 @@ const Home = () => {
                             placeholder="Search products..."
                             className="w-full border border-gray-300 rounded-xl px-5 py-3 outline-none focus:border-lime-500 focus:ring-2 focus:ring-lime-200"
                         />
+                    </div> */}
+
+                    {/* Search Bar With AutoComplete */}
+                    <div className="flex-1 max-w-xl relative">
+
+                        <input
+                            type="text"
+                            value={search}
+                            onChange={(e) => {
+                                setSearch(e.target.value)
+                                setShowSuggestions(true);
+                                setActiveIndex(-1)
+                            }}
+                            onFocus={() => setShowSuggestions(true)}
+                            onBlur={() => {
+                                setTimeout(() => setShowSuggestions(false), 150);
+                            }}
+                            onKeyDown={handleKeyDown}
+                            placeholder="Search Products..."
+                            className="w-full border border-gray-300 rounded-xl px-5 py-3 outline-none focus:border-lime-500 focus:ring-2 focus:ring-lime-200"
+                        />
+
+                        {/* suggestions dropdown */}
+                        {showSuggestions && search.trim() && (
+                            <div className="absolute top-full left-0 w-full mt-2 bg-white border border-gray-200 rounded-xl shadow-lg z-50 overflow-hidden">
+
+                                {suggestions.length > 0 ? (
+                                    suggestions.map((product, index) => (
+                                        <button
+                                            key={product.id}
+                                            type="button"
+                                            onMouseEnter={() => setActiveIndex(index)}
+                                            onMouseDown={(e) => e.preventDefault()}
+                                            onClick={() => handleSuggestionClick(product)}
+                                            className={`w-full text-left px-5 py-3 transition-colors ${activeIndex === index
+                                                ? "bg-lime-100"
+                                                : "hover:bg-lime-50"
+                                                }`}
+                                        >
+                                            <p className="text-gray-800 font-medium">
+                                                {product.name}
+                                            </p>
+                                        </button>
+                                    ))
+                                ) : (
+                                    <p className="px-5 py-4 text-sm text-gray-500">
+                                        No matching products found.
+                                    </p>
+                                )}
+                            </div>
+                        )}
+
                     </div>
 
                     {/* Category Dropdown - Right */}
