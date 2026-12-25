@@ -1,3 +1,4 @@
+import { ShoppingBag } from "lucide-react";
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 
@@ -64,14 +65,22 @@ function Login({ setIsAuthenticated }) {
         } finally {
             setLoading(false);
         }
-    };
+    }; 
 
     return (
         <div className="flex min-h-screen flex-col items-center justify-center bg-gradient-to-br from-lime-300 via-lime-100 to-green-200 px-4 py-10">
 
             {/* MegaStore Brand */}
-            <Link to="/login" className="mb-8 text-4xl font-extrabold tracking-tight text-gray-900">
-                MegaStore<span className="text-lime-700">.</span>
+            <Link to="/" className="mb-8 text-6xl font-extrabold tracking-tight inline-flex items-center gap-2">
+                <ShoppingBag
+                    size={27}
+                    strokeWidth={2.3}
+                    className="text-gray-900 hover:text-lime-900"
+                />
+
+                <span className="text-4xl font-extrabold tracking-tight text-gray-900">
+                    Mega<span className="text-lime-700">store</span>
+                </span>
             </Link>
 
             {/* Login Form */}

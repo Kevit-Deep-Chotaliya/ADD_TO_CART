@@ -1,5 +1,6 @@
 import { Link, useNavigate } from "react-router-dom";
 import { useCart } from "../context/CartContext";
+import { ShoppingBag } from "lucide-react";
 
 function Header({ setIsAuthenticated }) {
     const navigate = useNavigate();
@@ -49,10 +50,17 @@ function Header({ setIsAuthenticated }) {
             <div className="mx-auto flex min-h-20 items-center justify-between px-4 xl:w-5/6">
 
                 {/* Logo */}
-                <Link to="/" className="text-2xl font-bold xl:text-3xl">
-                    MegaStore<span className="text-lime-700">.</span>
-                </Link>
+                <Link to="/" className="inline-flex items-center gap-2">
+                    <ShoppingBag
+                        size={27}
+                        strokeWidth={2.3}
+                        className="text-gray-900 hover:text-lime-900"
+                    />
 
+                    <span className="text-2xl font-extrabold tracking-tight text-gray-900">
+                        Mega<span className="text-lime-700">store</span>
+                    </span>
+                </Link>
                 <div className="flex items-center gap-4">
 
                     {/* User name */}
