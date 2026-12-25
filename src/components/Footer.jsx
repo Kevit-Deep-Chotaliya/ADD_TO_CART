@@ -51,7 +51,7 @@ const Footer = () => {
             {/* Main Footer */}
             <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-10 pt-16 pb-12">
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-12 lg:gap-8">
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-12 lg:gap-2">
 
                     {/* Brand Section */}
                     <div className="lg:pr-8">
@@ -146,7 +146,7 @@ const Footer = () => {
                             Customer Support
                         </h3>
 
-                        <ul className="space-y-4">
+                        <ul className="space-y-4 mb-10">
                             {supportLinks.map((link) => (
                                 <li key={link.name}>
                                     {link.path.startsWith("mailto:") ? (
@@ -221,14 +221,14 @@ const Footer = () => {
 
                             <Link
                                 to="/privacy-policy"
-                                className="text-gray-500 hover:text-lime-400 transition-colors"
+                                className="text-gray-500 hover:text-lime-400 "
                             >
                                 Privacy Policy
                             </Link>
 
                             <Link
                                 to="/terms"
-                                className="text-gray-500 hover:text-lime-400 transition-colors"
+                                className="text-gray-500 hover:text-lime-400 "
                             >
                                 Terms & Conditions
                             </Link>

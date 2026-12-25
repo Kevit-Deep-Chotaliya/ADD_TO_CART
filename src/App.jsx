@@ -11,6 +11,8 @@ import Checkout from "./pages/Checkout";
 import { Bounce, ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import Footer from "./components/Footer";
+import PrivacyPolicy from "./pages/PrivacyPolicy";
+import TermsConditions from "./pages/TermsConditions";
 
 
 function App() {
@@ -88,6 +90,24 @@ function App() {
             element={
               isAuthenticated
                 ? <Checkout />
+                : <Navigate to="/login" replace />
+            }
+          />
+
+          <Route
+            path="/privacy-policy"
+            element={
+              isAuthenticated
+                ? <PrivacyPolicy />
+                : <Navigate to="/login" replace />
+            }
+          />
+
+          <Route
+            path="/terms"
+            element={
+              isAuthenticated
+                ? <TermsConditions />
                 : <Navigate to="/login" replace />
             }
           />
