@@ -40,7 +40,7 @@ function App() {
 
 
   return (
-    <div className="min-h-screen flex flex-col">
+    <div className="min-h-screen flex flex-col bg-white text-gray-900 dark:bg-gray-950 dark:text-gray-100 transition-colors duration-300">
 
       {isAuthenticated && (
         <Header setIsAuthenticated={setIsAuthenticated} />

@@ -265,12 +265,12 @@ const Home = () => {
                             }}
                             onKeyDown={handleKeyDown}
                             placeholder="Search Products..."
-                            className="w-full border border-gray-300 rounded-xl px-5 py-3 outline-none focus:border-lime-500 focus:ring-2 focus:ring-lime-200"
+                            className="w-full border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800 text-gray-900 dark:text-white placeholder-gray-400 rounded-xl px-5 py-3 outline-none focus:border-lime-500 focus:ring-2 focus:ring-lime-200 dark:focus:ring-lime-900"
                         />
 
                         {/* suggestions dropdown */}
                         {showSuggestions && search.trim() && (
-                            <div className="absolute top-full left-0 w-full mt-2 bg-white border border-gray-200 rounded-xl shadow-lg z-50 overflow-hidden">
+                            <div className="absolute top-full left-0 w-full mt-2 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-xl shadow-lg z-50 overflow-hidden">
 
                                 {suggestions.length > 0 ? (
                                     suggestions.map((product, index) => (
@@ -281,17 +281,17 @@ const Home = () => {
                                             onMouseDown={(e) => e.preventDefault()}
                                             onClick={() => handleSuggestionClick(product)}
                                             className={`w-full text-left px-5 py-3 transition-colors ${activeIndex === index
-                                                ? "bg-lime-100"
-                                                : "hover:bg-lime-50"
+                                                    ? "bg-lime-100 dark:bg-gray-700"
+                                                    : "hover:bg-lime-50 dark:hover:bg-gray-700"
                                                 }`}
                                         >
-                                            <p className="text-gray-800 font-medium">
+                                            <p className="text-gray-800 dark:text-gray-100 font-medium">
                                                 {product.name}
                                             </p>
                                         </button>
                                     ))
                                 ) : (
-                                    <p className="px-5 py-4 text-sm text-gray-500">
+                                    <p className="px-5 py-4 text-sm text-gray-500 dark:text-gray-400">
                                         No matching products found.
                                     </p>
                                 )}
@@ -306,7 +306,7 @@ const Home = () => {
                             value={selectedCategory}
                             onChange={handleCategoryChange}
                             disabled={categoryLoading}
-                            className="w-full border border-gray-300 rounded-xl px-4 py-3 outline-none focus:border-lime-500 focus:ring-2 focus:ring-lime-200 bg-white text-gray-700 cursor-pointer"
+                            className="w-full border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-200 rounded-xl px-4 py-3 outline-none focus:border-lime-500 focus:ring-2 focus:ring-lime-200 cursor-pointer"
                         >
                             <option value="">All Categories</option>
 
