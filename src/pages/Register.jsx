@@ -1,3 +1,4 @@
+import { Eye, EyeOff } from "lucide-react";
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { toast } from "react-toastify";
@@ -6,6 +7,8 @@ const API_URL = import.meta.env.VITE_API_URL;
 
 function Register() {
     const navigate = useNavigate();
+
+    const [showPassword, setShowPassword] = useState(false);
 
     const [form, setForm] = useState({
         name: "",
@@ -128,16 +131,27 @@ function Register() {
                         <label className="mb-1 block font-medium text-gray-700">
                             Password
                         </label>
+                        <div className="relative">
+                            <input
+                                type={showPassword ? "text" : "password"}
+                                name="password"
+                                value={form.password}
+                                onChange={handleChange}
+                                placeholder="Create a password"
+                                className="w-full rounded-lg border border-gray-300 p-3 outline-none focus:border-lime-600 focus:ring-2 focus:ring-lime-200"
+                                required
+                            />
 
-                        <input
-                            type="password"
-                            name="password"
-                            value={form.password}
-                            onChange={handleChange}
-                            placeholder="Create a password"
-                            className="w-full rounded-lg border border-gray-300 p-3 outline-none focus:border-lime-600 focus:ring-2 focus:ring-lime-200"
-                            required
-                        />
+                            <button
+                                type="button"
+                                onClick={() => setShowPassword(prev => !prev)}
+                                className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-500 hover:text-lime-600"
+                            >
+                                {showPassword ? <EyeOff size={20} /> : <Eye size={20} />}
+                            </button>
+
+                        </div>
+
                     </div>
 
                     {/* Submit */}
