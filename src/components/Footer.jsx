@@ -149,7 +149,8 @@ const Footer = () => {
                         <ul className="space-y-4 mb-10">
                             {supportLinks.map((link) => (
                                 <li key={link.name}>
-                                    {link.name === "Help & Support" ? (
+                                    {link.name === "Help & Support" ||
+                                        link.name === "Contact Us" ? (
                                         <a
                                             href={link.path}
                                             target="_blank"

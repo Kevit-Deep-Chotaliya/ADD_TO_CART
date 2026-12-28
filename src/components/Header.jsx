@@ -1,6 +1,7 @@
 import { Link, useNavigate } from "react-router-dom";
 import { useCart } from "../context/CartContext";
 import { ShoppingBag } from "lucide-react";
+import { ThemeToggle } from "./ThemeToggle";
 
 function Header({ setIsAuthenticated }) {
     const navigate = useNavigate();
@@ -46,7 +47,7 @@ function Header({ setIsAuthenticated }) {
     };
 
     return (
-        <header className="bg-lime-200 sticky top-0 z-10 shadow-sm">
+        <header className="bg-lime-200 sticky top-0 z-10 shadow-md dark:shadow-black/30 dark:bg-gray-900 border -b border-transparent dark:border-gray-800 transition-colors duration-300">
             <div className="mx-auto flex min-h-20 items-center justify-between px-4 xl:w-5/6">
 
                 {/* Logo */}
@@ -54,17 +55,17 @@ function Header({ setIsAuthenticated }) {
                     <ShoppingBag
                         size={27}
                         strokeWidth={2.3}
-                        className="text-gray-900 hover:text-lime-900"
+                        className="text-gray-900 hover:text-lime-900 dark:text-lime-400 dark:hover:text-lime-300"
                     />
 
-                    <span className="text-2xl font-extrabold tracking-tight text-gray-900">
-                        Mega<span className="text-lime-700">store</span>
+                    <span className="text-2xl font-extrabold tracking-tight text-gray-900 dark:text-white">
+                        Mega<span className="text-lime-700 dark:text-lime-400">store</span>
                     </span>
                 </Link>
-                <div className="flex items-center gap-4">
 
+                <div className="flex items-center gap-4">
                     {/* User name */}
-                    <span className="hidden font-medium sm:block">
+                    <span className="hidden font-medium sm:block dark:text-gray-200">
                         Welcome, {user?.name || "User"}
                     </span>
 
@@ -74,10 +75,10 @@ function Header({ setIsAuthenticated }) {
                         className="relative"
                         aria-label="Shopping cart"
                     >
-                        <i className="bx bx-cart text-3xl text-gray-900 xl:text-4xl"></i>
+                        <i className="bx bx-cart text-3xl text-gray-900 xl:text-4xl dark:text-white"></i>
 
                         {totalItems > 0 && (
-                            <span className="absolute -right-2 -top-1 flex h-5 min-w-5 items-center justify-center rounded-full bg-lime-700 px-1 text-xs text-white">
+                            <span className="absolute -right-2 -top-1 flex h-5 min-w-5 items-center justify-center rounded-full bg-lime-700 dark:bg-lime-500 px-1 text-xs text-white dark:text-gray-950">
                                 {totalItems}
                             </span>
                         )}
@@ -86,10 +87,15 @@ function Header({ setIsAuthenticated }) {
                     {/* Logout */}
                     <button
                         onClick={handleLogout}
-                        className="rounded-lg bg-lime-700 px-4 py-2 font-semibold text-white hover:bg-lime-800"
+                        className="rounded-lg bg-lime-700 px-4 py-2 font-semibold text-white hover:bg-lime-800 dark:bg-lime-500 dark:text-gray-950 dark:hover:bg-lime-400 transition-colors"
                     >
                         Logout
                     </button>
+
+                    {/* Theme switching icon */}
+                    <div className="flex items-center gap-4">
+                        <ThemeToggle />
+                    </div>
 
                 </div>
             </div>

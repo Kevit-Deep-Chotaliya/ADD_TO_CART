@@ -24,7 +24,7 @@ export const ProductCard = ({ item }) => {
     };
 
     return (
-        <div className="flex w-full min-h-[30.75rem] flex-col justify-between rounded-xl bg-white py-4 shadow-md transition-shadow duration-300 hover:shadow-lg sm:w-72">
+        <div className="flex w-full min-h-[30.75rem] flex-col justify-between rounded-xl bg-white py-4 shadow-md transition-shadow duration-300 hover:shadow-lg sm:w-72 dark:bg-gray-800 border border-gray-200 dark:border-gray-700">
             <div>
                 <div className="group h-56 w-full overflow-hidden">
                     <img
@@ -34,20 +34,20 @@ export const ProductCard = ({ item }) => {
                     />
                 </div>
                 <div className="mt-6 space-y-2 px-4">
-                    <h2 className="truncate text-[15px] font-bold text-gray-900" title={item.name}>
+                    <h2 className="truncate text-[15px] font-bold text-gray-900 dark:text-white" title={item.name}>
                         {item.name}
                     </h2>
                     <div className="flex justify-between text-sm">
                         <span className="text-gray-500">Size:</span>
-                        <span className="font-medium text-gray-800">{item.size}</span>
+                        <span className="font-medium text-gray-800 dark:text-gray-300">{item.size}</span>
                     </div>
                     <div className="flex justify-between text-sm">
                         <span className="text-gray-500">Color:</span>
-                        <span className="font-medium text-gray-800">{item.color}</span>
+                        <span className="font-medium text-gray-800 dark:text-gray-300">{item.color}</span>
                     </div>
                     <div className="flex justify-between text-sm">
                         <span className="text-gray-500">Price:</span>
-                        <span className="font-semibold text-lime-700">${item.price}</span>
+                        <span className="font-semibold text-lime-700 dark:text-lime-400">${item.price}</span>
                     </div>
                 </div>
             </div>
