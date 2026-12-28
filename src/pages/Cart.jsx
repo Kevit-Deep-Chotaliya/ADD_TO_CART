@@ -16,7 +16,7 @@ export default function Cart() {
     if (cartItems.length === 0) {
         return (
             <div className="mx-auto my-20 flex w-full max-w-md flex-col items-center justify-center rounded-xl bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 px-6 py-12 text-center shadow-lg transition-colors">
-                <i className="bx bx-cart mb-4 text-6xl text-lime-700"></i>
+                <i className="bx bx-cart mb-4 text-6xl text-lime-700 dark:text-lime-300"></i>
                 <h1 className="text-xl font-bold text-gray-900 dark:text-white">Your Megastore cart is empty.</h1>
                 <p className="mt-2 text-sm text-gray-500 dark:text-gray-400">Looks like you haven&apos;t added anything yet.</p>
                 <button
@@ -32,7 +32,7 @@ export default function Cart() {
     return (
         <div className="mx-auto my-10 w-full px-4 xl:w-5/6">
             <div>
-                <div className="flex items-center gap-2 text-sm text-gray-500 dark:text-white">
+                <div className="flex items-center gap-2 text-sm text-gray-500 dark:text-gray-400">
                     <h1
                         onClick={() => navigate("/")}
                         className="cursor-pointer transition-colors hover:text-lime-700"

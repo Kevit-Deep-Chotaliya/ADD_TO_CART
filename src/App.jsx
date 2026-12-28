@@ -14,7 +14,6 @@ import Footer from "./components/Footer";
 import PrivacyPolicy from "./pages/PrivacyPolicy";
 import TermsConditions from "./pages/TermsConditions";
 
-
 function App() {
 
   // const isAuthenticated = Boolean(
