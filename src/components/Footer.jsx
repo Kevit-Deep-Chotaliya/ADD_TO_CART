@@ -46,7 +46,7 @@ const Footer = () => {
     ];
 
     return (
-        <footer className="bg-[#171717] text-gray-300">
+        <footer className="bg-[#171717] dark:bg-[#0B1120] text-gray-300 dark:text-gray-300 border-t border-gray-800 dark:border-gray-800 transition-colors duration-300">
 
             {/* Main Footer */}
             <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-10 pt-16 pb-12">
@@ -60,16 +60,16 @@ const Footer = () => {
                             to="/"
                             className="inline-flex items-center gap-2 mb-5 group"
                         >
-                            <div className="bg-lime-500 p-2 rounded-xl text-black group-hover:bg-lime-400 transition">
+                            <div className="bg-lime-500 dark:bg-lime-400 p-2 rounded-xl text-black group-hover:bg-lime-400 dark:group-hover:bg-lime-300 transition">
                                 <ShoppingBag size={25} strokeWidth={2.5} />
                             </div>
 
                             <span className="text-2xl font-extrabold text-white tracking-tight">
-                                Mega<span className="text-lime-400">store</span>
+                                Mega<span className="text-lime-400 dark:text-lime-300">store</span>
                             </span>
                         </Link>
 
-                        <p className="text-sm text-gray-400 leading-7 mb-6">
+                        <p className="text-sm text-gray-400 dark:text-gray-400 leading-7 mb-6">
                             Your one-stop destination for electronics,
                             fashion, accessories, sports and everyday
                             essentials. Discover more, shop smarter
@@ -90,7 +90,7 @@ const Footer = () => {
                                         rel="noopener noreferrer"
                                         aria-label={social.name}
                                         title={social.name}
-                                        className="w-10 h-10 flex items-center justify-center rounded-full border border-gray-700 text-gray-400 hover:bg-lime-500 hover:text-black hover:border-lime-500 hover:-translate-y-1 transition-all duration-300"
+                                        className="w-10 h-10 flex items-center justify-center rounded-full border border-gray-700 dark:border-gray-600 text-gray-400 dark:text-gray-300 hover:bg-lime-500 hover:text-black hover:border-lime-500 hover:-translate-y-1 transition-all duration-300"
                                     >
                                         <Icon size={19} />
                                     </a>
@@ -111,7 +111,7 @@ const Footer = () => {
                                 <li key={link.name}>
                                     <Link
                                         to={link.path}
-                                        className="text-sm text-gray-400 hover:text-lime-400 hover:translate-x-1 inline-block transition-all duration-200"
+                                        className="text-sm text-gray-400 dark:text-gray-400 hover:text-lime-400 dark:hover:text-lime-300 hover:translate-x-1 inline-block transition-all duration-200"
                                     >
                                         {link.name}
                                     </Link>
@@ -131,7 +131,7 @@ const Footer = () => {
                                 <li key={category.slug}>
                                     <Link
                                         to={`/?category=${category.slug}`}
-                                        className="text-sm text-gray-400 hover:text-lime-400 hover:translate-x-1 inline-block transition-all duration-200"
+                                        className="text-sm text-gray-400 dark:text-gray-400 hover:text-lime-400 dark:hover:text-lime-300 hover:translate-x-1 inline-block transition-all duration-200"
                                     >
                                         {category.name}
                                     </Link>
@@ -155,25 +155,17 @@ const Footer = () => {
                                             href={link.path}
                                             target="_blank"
                                             rel="noopener noreferrer"
-                                            className="text-sm text-gray-400 hover:text-lime-400"
+                                            className="text-sm text-gray-400 dark:text-gray-400 hover:text-lime-400 dark:hover:text-lime-300 transition-colors"
                                         >
                                             {link.name}
                                         </a>
-                                    ) : link.name === "Privacy Policy" ||
-                                        link.name === "Terms & Conditions" ? (
+                                    ) : (
                                         <Link
                                             to={link.path}
-                                            className="text-sm text-gray-400 hover:text-lime-400"
+                                            className="text-sm text-gray-400 dark:text-gray-400 hover:text-lime-400 dark:hover:text-lime-300 transition-colors"
                                         >
                                             {link.name}
                                         </Link>
-                                    ) : (
-                                        <a
-                                            href={link.path}
-                                            className="text-sm text-gray-400 hover:text-lime-400"
-                                        >
-                                            {link.name}
-                                        </a>
                                     )}
                                 </li>
                             ))}
@@ -186,19 +178,19 @@ const Footer = () => {
                                 href="mailto:support@megastore.com"
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="flex items-center gap-3 text-sm text-gray-400 hover:text-lime-400 transition-colors"
+                                className="flex items-center gap-3 text-sm text-gray-400 dark:text-gray-400 hover:text-lime-400 dark:hover:text-lime-300 transition-colors"
                             >
                                 <Mail
                                     size={17}
-                                    className="text-lime-400 shrink-0"
+                                    className="text-lime-400 dark:text-lime-300 shrink-0"
                                 />
                                 support@megastore.com
                             </a>
 
-                            <div className="flex items-center gap-3 text-sm text-gray-400">
+                            <div className="flex items-center gap-3 text-sm text-gray-400 dark:text-gray-400">
                                 <MapPin
                                     size={17}
-                                    className="text-lime-400 shrink-0"
+                                    className="text-lime-400 dark:text-lime-300 shrink-0"
                                 />
                                 Online Store
                             </div>
@@ -210,15 +202,15 @@ const Footer = () => {
             </div>
 
             {/* Bottom Footer */}
-            <div className="border-t border-gray-800">
+            <div className="border-t border-gray-800 dark:border-gray-700">
 
                 <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-10">
 
                     <div className="py-6 flex flex-col md:flex-row items-center justify-between gap-4">
 
-                        <p className="text-sm text-gray-500 text-center md:text-left">
+                        <p className="text-sm text-gray-500 dark:text-gray-400 text-center md:text-left">
                             © {new Date().getFullYear()}{" "}
-                            <span className="text-lime-400 font-semibold">
+                            <span className="text-lime-400 dark:text-lime-300 font-semibold">
                                 Megastore
                             </span>
                             . All rights reserved.
@@ -228,14 +220,14 @@ const Footer = () => {
 
                             <Link
                                 to="/privacy-policy"
-                                className="text-gray-500 hover:text-lime-400 "
+                                className="text-gray-500 dark:text-gray-400 hover:text-lime-400 dark:hover:text-lime-300 transition-colors"
                             >
                                 Privacy Policy
                             </Link>
 
                             <Link
                                 to="/terms"
-                                className="text-gray-500 hover:text-lime-400 "
+                                className="text-gray-500 dark:text-gray-400 hover:text-lime-400 dark:hover:text-lime-300 transition-colors"
                             >
                                 Terms & Conditions
                             </Link>
