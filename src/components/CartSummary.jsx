@@ -25,7 +25,7 @@ export default function CartSummary() {
             <div className="mt-5 space-y-3 border-b border-gray-200 dark:border-gray-700 pb-4 text-sm">
                 <div className="flex items-center justify-between">
                     <p className="text-gray-500 dark:text-gray-400">SubTotal</p>
-                    <p className="font-medium text-gray-900 dark:text-gray-200">${subTotal}</p>
+                    <p className="flex font-medium text-gray-900 dark:text-gray-200">₹{subTotal}</p>
                 </div>
 
                 <div className="flex items-center justify-between">
@@ -35,20 +35,20 @@ export default function CartSummary() {
 
                 <div className="flex items-center justify-between">
                     <p className="text-gray-500 dark:text-gray-400">Discount (-20%)</p>
-                    <p className="font-medium text-red-500 dark:text-red-400">-${discount.toFixed(2)}</p>
+                    <p className="font-medium text-red-500 dark:text-red-400">-₹{discount.toFixed(2)}</p>
                 </div>
 
                 <div className="flex items-center justify-between">
                     <p className="text-gray-500 dark:text-gray-400">Delivery Fee</p>
-                    <p className="font-medium text-gray-900 dark:text-gray-200">${deliveryFee}</p>
+                    <p className="font-medium text-gray-900 dark:text-gray-200">₹{deliveryFee}</p>
                 </div>
             </div>
 
             <div className="mt-4 flex items-center justify-between">
                 <p className="text-xl font-bold text-lime-700 dark:text-lime-400">
-                    ${Total.toFixed(2)}
+                    ₹{Total.toFixed(2)}
                 </p>
-                <p className="text-xl font-bold text-lime-700 dark:text-gray-200">${Total.toFixed(2)}</p>
+                <p className="text-xl font-bold text-lime-700 dark:text-gray-200">₹{Total.toFixed(2)}</p>
             </div>
 
             <button
