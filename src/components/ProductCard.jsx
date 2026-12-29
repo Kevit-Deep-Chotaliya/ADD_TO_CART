@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useCart } from "../context/CartContext";
 import { getProductImage } from "../utils/productImages";
+import formatPrice from "../utils/formatPrice";
 
 export const ProductCard = ({ item }) => {
 
@@ -47,7 +48,7 @@ export const ProductCard = ({ item }) => {
                     </div>
                     <div className="flex justify-between text-sm">
                         <span className="text-gray-500">Price:</span>
-                        <span className="font-semibold text-lime-700 dark:text-lime-400">${item.price}</span>
+                        <span className="font-semibold text-lime-700 dark:text-lime-400">₹{formatPrice(item.price)}</span>
                     </div>
                 </div>
             </div>

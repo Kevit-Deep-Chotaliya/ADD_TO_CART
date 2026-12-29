@@ -1,4 +1,5 @@
 import { useCart } from "../context/CartContext";
+import formatPrice from "../utils/formatPrice";
 import { getProductImage } from "../utils/productImages";
 
 export default function CartItem({ item }) {
@@ -38,7 +39,7 @@ export default function CartItem({ item }) {
                     </div>
 
                     <div className="mt-1 flex items-center justify-between">
-                        <h1 className="text-lg font-bold text-lime-700 dark:text-lime-400">${item.price}</h1>
+                        <h1 className="text-lg font-bold text-lime-700 dark:text-lime-400">${formatPrice(item.price)}</h1>
                         <div className="flex items-center gap-3 rounded-full bg-lime-100 dark:bg-gray-700 px-3 py-1 text-lime-950 dark:text-lime-300">
                             <i
                                 className="bx bx-minus cursor-pointer text-lg transition-colors hover:text-lime-700"

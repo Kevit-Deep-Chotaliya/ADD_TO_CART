@@ -2,6 +2,7 @@ import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useCart } from '../context/CartContext';
 import { toast } from "react-toastify";
+import formatPrice from "../utils/formatPrice";
 
 const Checkout = () => {
 
@@ -274,7 +275,7 @@ const Checkout = () => {
                                     </span>
 
                                     <span className="font-medium dark:text-gray-200">
-                                        ₹{(item.price * item.quantity).toFixed(2)}
+                                        ₹{formatPrice((item.price * item.quantity).toFixed(2))}
                                     </span>
 
                                 </div>
@@ -284,12 +285,12 @@ const Checkout = () => {
 
                             <div className="flex justify-between text-gray-700 dark:text-gray-300">
                                 <span>SubTotal</span>
-                                <span className="text-gray-900 dark:text-gray-200">₹{subTotal.toFixed(2)}</span>
+                                <span className="text-gray-900 dark:text-gray-200">₹{formatPrice(subTotal.toFixed(2))}</span>
                             </div>
 
                             <div className="flex justify-between text-red-500 dark:text-red-400">
                                 <span>Discount (20%)</span>
-                                <span>-₹{discount.toFixed(2)}</span>
+                                <span>-₹{formatPrice(discount.toFixed(2))}</span>
                             </div>
 
                             <div className="flex justify-between text-gray-700 dark:text-gray-300">
@@ -302,7 +303,7 @@ const Checkout = () => {
                             <div className="flex justify-between text-lg font-bold text-gray-900 dark:text-white">
                                 <span>Total</span>
                                 <span className="text-green-700 dark:text-lime-400">
-                                    ₹{Total.toFixed(2)}
+                                    ₹{formatPrice(Total.toFixed(2))}
                                 </span>
                             </div>
                         </div>
