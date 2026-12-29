@@ -1,37 +1,43 @@
+
 import { Link } from "react-router-dom";
 import { FileText, ArrowLeft } from "lucide-react";
 
 const TermsConditions = () => {
     return (
-        <div className="min-h-screen bg-gray-50 px-4 py-12">
+        <div className="min-h-screen bg-gray-50 dark:bg-gray-950 px-4 py-12 transition-colors duration-300">
 
             <div className="max-w-3xl mx-auto">
 
                 <Link
                     to="/"
-                    className="inline-flex items-center gap-2 text-gray-600 hover:text-lime-600 mb-8 transition"
+                    className="inline-flex items-center gap-2 text-gray-600 dark:text-gray-400 hover:text-lime-600 dark:hover:text-lime-400 mb-8 transition"
                 >
                     <ArrowLeft size={18} />
                     Back to Home
                 </Link>
 
-                <div className="bg-white rounded-2xl shadow-sm p-6 sm:p-10">
+                <div className="bg-white dark:bg-gray-900 border border-gray-100 dark:border-gray-800 rounded-2xl shadow-sm p-6 sm:p-10 transition-colors duration-300">
 
                     <div className="flex items-center gap-3 mb-6">
-                        <div className="bg-lime-100 p-3 rounded-xl">
-                            <FileText className="text-lime-600" size={28} />
+
+                        <div className="bg-lime-100 dark:bg-lime-400/10 p-3 rounded-xl">
+                            <FileText
+                                className="text-lime-600 dark:text-lime-400"
+                                size={28}
+                            />
                         </div>
 
-                        <h1 className="text-2xl sm:text-3xl font-bold text-gray-900">
+                        <h1 className="text-2xl sm:text-3xl font-bold text-gray-900 dark:text-white">
                             Terms & Conditions
                         </h1>
+
                     </div>
 
-                    <p className="text-sm text-gray-400 mb-6">
+                    <p className="text-sm text-gray-400 dark:text-gray-500 mb-6">
                         Last updated: December 25, 2026
                     </p>
 
-                    <div className="space-y-6 text-gray-600 leading-7">
+                    <div className="space-y-6 text-gray-600 dark:text-gray-400 leading-7">
 
                         <p>
                             Welcome to Megastore! By using our application,
@@ -39,7 +45,7 @@ const TermsConditions = () => {
                         </p>
 
                         <section>
-                            <h2 className="text-lg font-semibold text-gray-900 mb-2">
+                            <h2 className="text-lg font-semibold text-gray-900 dark:text-white mb-2">
                                 1. Account Responsibility
                             </h2>
                             <p>
@@ -50,7 +56,7 @@ const TermsConditions = () => {
                         </section>
 
                         <section>
-                            <h2 className="text-lg font-semibold text-gray-900 mb-2">
+                            <h2 className="text-lg font-semibold text-gray-900 dark:text-white mb-2">
                                 2. Products and Pricing
                             </h2>
                             <p>
@@ -62,7 +68,7 @@ const TermsConditions = () => {
                         </section>
 
                         <section>
-                            <h2 className="text-lg font-semibold text-gray-900 mb-2">
+                            <h2 className="text-lg font-semibold text-gray-900 dark:text-white mb-2">
                                 3. Shopping Cart
                             </h2>
                             <p>
@@ -73,7 +79,7 @@ const TermsConditions = () => {
                         </section>
 
                         <section>
-                            <h2 className="text-lg font-semibold text-gray-900 mb-2">
+                            <h2 className="text-lg font-semibold text-gray-900 dark:text-white mb-2">
                                 4. Acceptable Use
                             </h2>
                             <p>
@@ -84,7 +90,7 @@ const TermsConditions = () => {
                         </section>
 
                         <section>
-                            <h2 className="text-lg font-semibold text-gray-900 mb-2">
+                            <h2 className="text-lg font-semibold text-gray-900 dark:text-white mb-2">
                                 5. Changes to Terms
                             </h2>
                             <p>
@@ -95,16 +101,17 @@ const TermsConditions = () => {
                         </section>
 
                         <section>
-                            <h2 className="text-lg font-semibold text-gray-900 mb-2">
+                            <h2 className="text-lg font-semibold text-gray-900 dark:text-white mb-2">
                                 6. Contact Us
                             </h2>
                             <p>
                                 If you have questions about these terms,
                                 contact us at:
                             </p>
+
                             <a
                                 href="mailto:support@megastore.com"
-                                className="text-lime-600 hover:text-lime-700 font-medium"
+                                className="text-lime-600 dark:text-lime-400 hover:text-lime-700 dark:hover:text-lime-300 font-medium transition"
                             >
                                 support@megastore.com
                             </a>
@@ -115,6 +122,7 @@ const TermsConditions = () => {
                 </div>
 
             </div>
+
         </div>
     );
 };
