@@ -131,12 +131,12 @@ export function CartProvider({ children }) {
     };
 
     // Clear only frontend state (used during logout)
-    const resetCart = () => {
+    const resetCart = useCallback(() => {
         dispatch({
             type: "SET_CART",
             payload: [],
         });
-    };
+    }, []);
 
     return (
         <CartContext.Provider
