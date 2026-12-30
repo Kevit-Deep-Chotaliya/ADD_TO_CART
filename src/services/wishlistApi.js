@@ -25,7 +25,7 @@ const refreshAccessToken = async () => {
     localStorage.setItem("accessToken", data.access_token);
     localStorage.setItem("refreshToken", data.refresh_token);
 
-    return access_token;
+    return data.access_token;
 }
 
 //Common wishlist API request
