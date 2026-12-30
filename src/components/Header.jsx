@@ -85,7 +85,7 @@ function Header({ setIsAuthenticated }) {
                         />
 
                         {wishlistCount > 0 && (
-                            <span className="absolute -right-2 -top-2 flex h-5 min-w-5 items-center justify-center rounded-full bg-red-600 px-1 text-xs font-semibold text-white">
+                            <span className="absolute -right-2 -top-1 flex h-5 min-w-5 items-center justify-center rounded-full bg-red-600 px-1 text-xs font-semibold text-white">
                                 {wishlistCount}
                             </span>
                         )}

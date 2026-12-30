@@ -14,6 +14,7 @@ import Footer from "./components/Footer";
 import PrivacyPolicy from "./pages/PrivacyPolicy";
 import TermsConditions from "./pages/TermsConditions";
 import { useWishlist } from "./context/WishlistContext";
+import Wishlist from "./pages/Wishlist";
 
 function App() {
 
@@ -45,7 +46,7 @@ function App() {
       resetCart();
       resetWishlist();
     }
-  }, [isAuthenticated, loadCart, resetWishlist])
+  }, [isAuthenticated, loadCart, loadWishlist, resetWishlist])
 
 
   return (
@@ -117,6 +118,15 @@ function App() {
             element={
               isAuthenticated
                 ? <TermsConditions />
+                : <Navigate to="/login" replace />
+            }
+          />
+
+          <Route
+            path="/wishlist"
+            element={
+              isAuthenticated
+                ? <Wishlist />
                 : <Navigate to="/login" replace />
             }
           />
