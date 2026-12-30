@@ -50,7 +50,7 @@ function Header({ setIsAuthenticated }) {
     };
 
     return (
-        <header className="bg-lime-200 sticky top-0 z-10 shadow-md dark:shadow-black/30 dark:bg-gray-900 border -b border-transparent dark:border-gray-800 transition-colors duration-300">
+        <header className="bg-lime-200 sticky top-0 z-50 shadow-md dark:shadow-black/30 dark:bg-gray-900 border -b border-transparent dark:border-gray-800 transition-colors duration-300">
             <div className="mx-auto flex min-h-20 items-center justify-between px-4 xl:w-5/6">
 
                 {/* Logo */}

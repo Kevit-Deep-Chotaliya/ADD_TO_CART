@@ -74,7 +74,7 @@ export const ProductCard = ({ item }) => {
     };
 
     return (
-        <div className="flex w-full min-h-[30.75rem] flex-col justify-between rounded-xl bg-white py-4 shadow-md transition-shadow duration-300 hover:shadow-lg sm:w-72 dark:bg-gray-800 border border-gray-200 dark:border-gray-700">
+        <div className="flex w-full relative isolate z-0 min-h-[30.75rem] flex-col justify-between rounded-xl bg-white py-4 shadow-md transition-shadow duration-300 hover:shadow-lg sm:w-72 dark:bg-gray-800 border border-gray-200 dark:border-gray-700">
             <div>
 
                 {/* Product Image */}
