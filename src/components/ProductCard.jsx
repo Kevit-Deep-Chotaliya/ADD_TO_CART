@@ -2,20 +2,21 @@ import { useState } from "react";
 import { useCart } from "../context/CartContext";
 import { getProductImage } from "../utils/productImages";
 import { useWishlist } from "../context/WishlistContext";
-import { Heart } from "lucide-react";
+import { Heart, LoaderCircle } from "lucide-react";
 import { toast } from "react-toastify";
 
 export const ProductCard = ({ item }) => {
 
     const { addProduct } = useCart();
     const [cartError, setCartError] = useState("");
-    const { wishlistIds, toggleWishlistItems } = useWishlist();
-
+    const { wishlistIds, toggleWishlistItems, updatingProductIds } = useWishlist();
     const [wishlistError, setWishlistError] = useState("");
-    const [isWishlistUpdating, setIsWishlistUpdating] = useState(false);
 
     //Check whether product is already saved
     const isWishlisted = wishlistIds.includes(item.id);
+
+    //Check whether wishlist is updated or not
+    const isWishlistUpdated = updatingProductIds.includes(item.id);
 
     const handleAddToCart = async () => {
         setCartError("");
@@ -35,31 +36,26 @@ export const ProductCard = ({ item }) => {
 
     //Toggle Wishlist
     const handleWishlist = async () => {
-
-        if (isWishlistUpdating) return;
+        if (isWishlistUpdated) return;
 
         setWishlistError("");
-        setIsWishlistUpdating(true);
 
         try {
             await toggleWishlistItems(item.id);
 
             toast.success(
                 isWishlisted
-                    ? "Removed from Wishlist"
-                    : "Added to Wishlist"
-            )
-
+                    ? "Removed from wishlist"
+                    : "Added to wishlist"
+            );
         } catch (error) {
-            setWishlistError(
+            console.error("Wishlist update failed:", error);
+
+            toast.error(
                 error.message || "Unable to update wishlist"
             );
-
-        } finally {
-            setIsWishlistUpdating(false);
         }
     };
-
 
     return (
         <div className="flex w-full min-h-[30.75rem] flex-col justify-between rounded-xl bg-white py-4 shadow-md transition-shadow duration-300 hover:shadow-lg sm:w-72 dark:bg-gray-800 border border-gray-200 dark:border-gray-700">
@@ -76,25 +72,35 @@ export const ProductCard = ({ item }) => {
 
                     {/* Wishlist Heart Button */}
                     <button
+                        type="button"
                         onClick={handleWishlist}
-                        disabled={isWishlistUpdating}
+                        disabled={isWishlistUpdated}
                         aria-label={
-                            isWishlisted
-                                ? "Remove from wishlist"
-                                : "Add to wishlist"
+                            isWishlistUpdated
+                                ? "Updating wishlist"
+                                : isWishlisted
+                                    ? "Remove from wishlist"
+                                    : "Add to wishlist"
                         }
                         aria-pressed={isWishlisted}
-                        className="absolute right-3 top-3 z-10 flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-gray-200 bg-white shadow-md transition-all duration-200 hover:scale-110 hover:bg-red-50 disabled:cursor-not-allowed disabled:opacity-60 dark:border-gray-600 dark:bg-gray-800 dark:hover:bg-gray-700"
+                        className="absolute right-3 top-3 z-10 rounded-full bg-white/90 dark:bg-gray-900/90 p-2 shadow-md border border-gray-200 dark:border-gray-600 transition hover:scale-110 hover:bg-gray-100 dark:hover:bg-gray-700 disabled:cursor-not-allowed disabled:opacity-50"
                     >
-                        <Heart
-                            size={21}
-                            strokeWidth={2}
-                            className={
-                                isWishlisted
-                                    ? "fill-red-500 text-red-500"
-                                    : "text-gray-500 dark:text-gray-300"
-                            }
-                        />
+                        {isWishlistUpdated ? (
+                            <LoaderCircle
+                                size={21}
+                                className="animate-spin text-gray-500 dark:text-gray-300"
+                            />
+                        ) : (
+                            <Heart
+                                size={21}
+                                strokeWidth={2}
+                                className={
+                                    isWishlisted
+                                        ? "fill-red-500 text-red-500"
+                                        : "text-gray-500 dark:text-gray-200"
+                                }
+                            />
+                        )}
                     </button>
 
                 </div>

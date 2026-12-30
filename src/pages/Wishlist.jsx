@@ -20,6 +20,33 @@ export default function Wishlist() {
         )
     }
 
+    if (isWishlistLoading) {
+        return (
+            <div className="mx-auto max-w-7xl px-4 py-10">
+                <h1 className="mb-8 text-2xl font-bold">
+                    My Wishlist
+                </h1>
+
+                <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
+                    {[1, 2, 3, 4].map((item) => (
+                        <div
+                            key={item}
+                            className="animate-pulse overflow-hidden rounded-xl border border-gray-200 dark:border-gray-700"
+                        >
+                            <div className="h-56 bg-gray-200 dark:bg-gray-700" />
+
+                            <div className="space-y-3 p-4">
+                                <div className="h-4 w-3/4 rounded bg-gray-200 dark:bg-gray-700" />
+                                <div className="h-4 w-1/2 rounded bg-gray-200 dark:bg-gray-700" />
+                                <div className="h-9 rounded bg-gray-200 dark:bg-gray-700" />
+                            </div>
+                        </div>
+                    ))}
+                </div>
+            </div>
+        );
+    }
+    
     //Empty wishlist
     if (wishlistItems.length === 0) {
         return (
