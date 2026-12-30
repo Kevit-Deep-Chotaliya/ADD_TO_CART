@@ -32,7 +32,7 @@ const refreshAccessToken = async () => {
 const wishlistRequest = async (endpoint, options = {}, retry = true) => {
     const token = localStorage.getItem("accessToken");
 
-    const response = await fetch(`${API_URL}/Wishlist${endpoint}`, {
+    const response = await fetch(`${API_URL}/Wishlist/${endpoint}`, {
         ...options,
         headers: {
             "Content-Type": "application/json",
@@ -41,7 +41,7 @@ const wishlistRequest = async (endpoint, options = {}, retry = true) => {
     });
 
     //Refresh token if access token has expired
-    if (error.status === 401 && retry) {
+    if (response.status === 401 && retry) {
         try {
             const newAccessToken = await refreshAccessToken();
 
@@ -79,24 +79,24 @@ const wishlistRequest = async (endpoint, options = {}, retry = true) => {
 
 //Get complete wishlist
 export const getWishlist = () => {
-    wishlistRequest("");
+    return wishlistRequest("");
 }
 
 //Get only saved ProductIds
 export const getWishlistIds = () => {
-    wishlistRequest("ids");
+    return wishlistRequest("ids");
 }
 
 //Add product to wishlist
 export const addToWishlist = (productId) => {
-    wishlistRequest(`${productId}`, {
+    return wishlistRequest(`${productId}`, {
         method: "POST"
     });
 }
 
 //Remove product from wishlist
 export const removeFromWishlist = (productId) => {
-    wishlistRequest(`${productId}`, {
+    return wishlistRequest(`${productId}`, {
         method: "DELETE"
     });
 }

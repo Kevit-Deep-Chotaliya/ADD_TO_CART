@@ -1,11 +1,20 @@
 import { useState } from "react";
 import { useCart } from "../context/CartContext";
 import { getProductImage } from "../utils/productImages";
+import { useWishlist } from "../context/WishlistContext";
+import { Heart } from "lucide-react";
 
 export const ProductCard = ({ item }) => {
 
     const { addProduct } = useCart();
     const [cartError, setCartError] = useState("");
+    const { wishlistIds, toggleWishlistItems } = useWishlist();
+
+    const [wishlistError, setWishlistError] = useState("");
+    const [isWishlistUpdating, setIsWishlistUpdating] = useState(false);
+
+    //Check whether product is already saved
+    const isWishlisted = wishlistIds.includes(item.id);
 
     const handleAddToCart = async () => {
         setCartError("");
@@ -23,15 +32,64 @@ export const ProductCard = ({ item }) => {
         }
     };
 
+    //Toggle Wishlist
+    const handleWishlist = async () => {
+
+        if (isWishlistUpdating) return;
+
+        setWishlistError("");
+        setIsWishlistUpdating(true);
+
+        try {
+            await toggleWishlistItems(item.id);
+
+        } catch (error) {
+            setWishlistError(
+                error.message || "Unable to update wishlist"
+            );
+
+        } finally {
+            setIsWishlistUpdating(false);
+        }
+    };
+
+
     return (
         <div className="flex w-full min-h-[30.75rem] flex-col justify-between rounded-xl bg-white py-4 shadow-md transition-shadow duration-300 hover:shadow-lg sm:w-72 dark:bg-gray-800 border border-gray-200 dark:border-gray-700">
             <div>
-                <div className="group h-56 w-full overflow-hidden">
+
+                {/* Product Image */}
+                <div className="group relative h-56 w-full overflow-hidden">
+
                     <img
                         src={getProductImage(item.img)}
                         alt={item.name}
                         className="h-full w-full object-contain p-2 transition-transform duration-300 ease-in-out group-hover:scale-110"
                     />
+
+                    {/* Wishlist Heart Button */}
+                    <button
+                        onClick={handleWishlist}
+                        disabled={isWishlistUpdating}
+                        aria-label={
+                            isWishlisted
+                                ? "Remove from wishlist"
+                                : "Add to wishlist"
+                        }
+                        aria-pressed={isWishlisted}
+                        className="absolute right-3 top-3 z-10 flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-gray-200 bg-white shadow-md transition-all duration-200 hover:scale-110 hover:bg-red-50 disabled:cursor-not-allowed disabled:opacity-60 dark:border-gray-600 dark:bg-gray-800 dark:hover:bg-gray-700"
+                    >
+                        <Heart
+                            size={21}
+                            strokeWidth={2}
+                            className={
+                                isWishlisted
+                                    ? "fill-red-500 text-red-500"
+                                    : "text-gray-500 dark:text-gray-300"
+                            }
+                        />
+                    </button>
+
                 </div>
                 <div className="mt-6 space-y-2 px-4">
                     <h2 className="truncate text-[15px] font-bold text-gray-900 dark:text-white" title={item.name}>
@@ -52,6 +110,7 @@ export const ProductCard = ({ item }) => {
                 </div>
             </div>
 
+            {/* Buttons and errors */}
             <div className="mt-4 px-4">
                 <button
                     className="w-full cursor-pointer rounded-lg bg-lime-200 py-2 text-sm font-semibold text-lime-950 transition-colors duration-200 hover:bg-lime-300 active:bg-lime-400"
@@ -59,6 +118,7 @@ export const ProductCard = ({ item }) => {
                     Add to Cart
                 </button>
 
+                {/* Cart Error */}
                 {cartError && (
                     <div className="mt-3 rounded-lg border border-red-200 bg-red-50 px-3 py-2.5">
 
@@ -80,10 +140,16 @@ export const ProductCard = ({ item }) => {
 
                     </div>
                 )}
+
+                {/* Wishlist error */}
+                {wishlistError &&
+                    <p className="mt-2 text-center text-xs text-red-600 dark:text-red-400">
+                        {wishlistError}
+                    </p>
+                }
             </div>
         </div>
     )
-}
-
+};
 
 

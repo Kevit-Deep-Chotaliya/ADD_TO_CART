@@ -1,11 +1,13 @@
 import { Link, useNavigate } from "react-router-dom";
 import { useCart } from "../context/CartContext";
-import { ShoppingBag } from "lucide-react";
+import { ShoppingBag, Heart } from "lucide-react";
 import { ThemeToggle } from "./ThemeToggle";
+import { useWishlist } from "../context/WishlistContext";
 
 function Header({ setIsAuthenticated }) {
     const navigate = useNavigate();
     const { state, resetCart } = useCart();
+    const { wishlistCount, resetWishlist } = useWishlist();
 
     const user = JSON.parse(localStorage.getItem("user") || "null");
 
@@ -35,6 +37,7 @@ function Header({ setIsAuthenticated }) {
             console.error(error);
         } finally {
             resetCart();
+            resetWishlist();
 
             localStorage.removeItem("accessToken");
             localStorage.removeItem("refreshToken");
@@ -68,6 +71,26 @@ function Header({ setIsAuthenticated }) {
                     <span className="hidden font-medium sm:block dark:text-gray-200">
                         Welcome, {user?.name || "User"}
                     </span>
+
+                    {/* Wishlist icon */}
+                    <button
+                        onClick={() => navigate("/wishlist")}
+                        className="relative cursor-pointer"
+                        aria-label="wishlist"
+                    >
+                        <Heart
+                            size={21}
+                            strokeWidth={2}
+                            className="text-gray-900 transition-colors hover:text-red-600 dark:text-white dark:hover:text-red-400"
+                        />
+
+                        {wishlistCount > 0 && (
+                            <span className="absolute -right-2 -top-2 flex h-5 min-w-5 items-center justify-center rounded-full bg-red-600 px-1 text-xs font-semibold text-white">
+                                {wishlistCount}
+                            </span>
+                        )}
+
+                    </button>
 
                     {/* Cart icon */}
                     <button
