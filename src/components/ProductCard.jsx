@@ -3,6 +3,7 @@ import { useCart } from "../context/CartContext";
 import { getProductImage } from "../utils/productImages";
 import { useWishlist } from "../context/WishlistContext";
 import { Heart } from "lucide-react";
+import { toast } from "react-toastify";
 
 export const ProductCard = ({ item }) => {
 
@@ -42,6 +43,12 @@ export const ProductCard = ({ item }) => {
 
         try {
             await toggleWishlistItems(item.id);
+
+            toast.success(
+                isWishlisted
+                    ? "Removed from Wishlist"
+                    : "Added to Wishlist"
+            )
 
         } catch (error) {
             setWishlistError(
