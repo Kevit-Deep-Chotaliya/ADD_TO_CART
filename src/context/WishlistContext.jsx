@@ -1,4 +1,4 @@
-import { createContext, useCallback, useState, useContext } from "react";
+import { createContext, useCallback, useState, useContext, useRef } from "react";
 import {
     getWishlist,
     addToWishlist,
@@ -12,6 +12,8 @@ export function WishlistProvider({ children }) {
     const [isWishlistLoading, setIsWishlistLoading] = useState(false);
     const [wishlistError, setWishlistError] = useState("");
     const [updatingProductIds, setUpdatingProductIds] = useState([]);
+
+    const inFlightProductIds = useRef(new Set());
 
     // Load wishlist belonging to the logged-in user
     const loadWishlist = useCallback(async () => {
@@ -41,45 +43,60 @@ export function WishlistProvider({ children }) {
         }
     }, []);
 
-    // Add product to wishlist
-    const addWishlistItem = async (productId) => {
+
+    const runWishlistUpdate = async (productId, action) => {
+        // Block if this product is already locked
+        if (inFlightProductIds.current.has(productId)) {
+            console.log("Duplicate click blocked:", productId);
+            return { blocked: true };
+        }
+
+        // Lock immediately
+        inFlightProductIds.current.add(productId);
+
         setUpdatingProductIds((prev) => [...prev, productId]);
 
         try {
+            return await action();
+        } finally {
+            // Keep product locked for 1000ms after API completion
+            setTimeout(() => {
+                inFlightProductIds.current.delete(productId);
+
+                setUpdatingProductIds((prev) =>
+                    prev.filter((id) => id !== productId)
+                );
+            }, 500);
+        }
+    };
+
+    // Add product to wishlist
+    const addWishlistItem = (productId) => {
+        return runWishlistUpdate(productId, async () => {
             const data = await addToWishlist(productId);
             const product = data.item?.product;
 
             if (product) {
-                setWishlistItems((prev) => {
-                    const alreadyExists = prev.some(
-                        (item) => item.id === productId
-                    );
-
-                    if (alreadyExists) return prev;
-
-                    return [
-                        ...prev,
-                        {
-                            ...product,
-                            wishlistItemId: data.item.id,
-                        },
-                    ];
-                });
+                setWishlistItems((prev) =>
+                    prev.some((item) => item.id === productId)
+                        ? prev
+                        : [
+                            ...prev,
+                            {
+                                ...product,
+                                wishlistItemId: data.item.id,
+                            },
+                        ]
+                );
             }
 
             return data;
-        } finally {
-            setUpdatingProductIds((prev) =>
-                prev.filter((id) => id !== productId)
-            );
-        }
+        });
     };
 
     // Remove product from wishlist
-    const removeWishlistItem = async (productId) => {
-        setUpdatingProductIds((prev) => [...prev, productId]);
-
-        try {
+    const removeWishlistItem = (productId) => {
+        return runWishlistUpdate(productId, async () => {
             const data = await removeFromWishlist(productId);
 
             setWishlistItems((prev) =>
@@ -87,24 +104,45 @@ export function WishlistProvider({ children }) {
             );
 
             return data;
-        } finally {
-            setUpdatingProductIds((prev) =>
-                prev.filter((id) => id !== productId)
-            );
-        }
+        });
     };
 
     // Toggle wishlist
-    const toggleWishlistItems = async (productId) => {
-        const isSaved = wishlistItems.some(
-            (item) => item.id === productId
-        );
+    const toggleWishlistItems = (productId) => {
+        return runWishlistUpdate(productId, async () => {
+            const isSaved = wishlistItems.some(
+                (item) => item.id === productId
+            );
 
-        if (isSaved) {
-            return await removeWishlistItem(productId);
-        }
+            if (isSaved) {
+                const data = await removeFromWishlist(productId);
 
-        return await addWishlistItem(productId);
+                setWishlistItems((prev) =>
+                    prev.filter((item) => item.id !== productId)
+                );
+
+                return data;
+            }
+
+            const data = await addToWishlist(productId);
+            const product = data.item?.product;
+
+            if (product) {
+                setWishlistItems((prev) =>
+                    prev.some((item) => item.id === productId)
+                        ? prev
+                        : [
+                            ...prev,
+                            {
+                                ...product,
+                                wishlistItemId: data.item.id,
+                            },
+                        ]
+                );
+            }
+
+            return data;
+        });
     };
 
     // Reset wishlist during logout

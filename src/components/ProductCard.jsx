@@ -1,8 +1,8 @@
-import { useState } from "react";
+import { useState, useRef } from "react";
 import { useCart } from "../context/CartContext";
 import { getProductImage } from "../utils/productImages";
 import { useWishlist } from "../context/WishlistContext";
-import { Heart, LoaderCircle } from "lucide-react";
+import { Heart } from "lucide-react";
 import { toast } from "react-toastify";
 
 export const ProductCard = ({ item }) => {
@@ -17,6 +17,8 @@ export const ProductCard = ({ item }) => {
 
     //Check whether wishlist is updated or not
     const isWishlistUpdated = updatingProductIds.includes(item.id);
+
+    const wishlistClickLock = useRef(false);
 
     const handleAddToCart = async () => {
         setCartError("");
@@ -38,21 +40,35 @@ export const ProductCard = ({ item }) => {
     const handleWishlist = async () => {
         if (isWishlistUpdated) return;
 
-        setWishlistError("");
-
         try {
-            await toggleWishlistItems(item.id);
+            const result = await toggleWishlistItems(item.id);
+
+            if (result?.blocked) return;
+
+            toast.dismiss("wishlist-toast");
 
             toast.success(
                 isWishlisted
                     ? "Removed from wishlist"
-                    : "Added to wishlist"
+                    : "Added to wishlist",
+                {
+                    toastId: "wishlist-toast",
+                    position: "top-right",
+                    autoClose: 2000,
+                    closeOnClick: true,
+                    pauseOnHover: true,
+                }
             );
         } catch (error) {
-            console.error("Wishlist update failed:", error);
+            toast.dismiss("wishlist-toast");
 
             toast.error(
-                error.message || "Unable to update wishlist"
+                error.message || "Unable to update wishlist",
+                {
+                    toastId: "wishlist-toast",
+                    position: "top-right",
+                    autoClose: 2000,
+                }
             );
         }
     };
@@ -76,31 +92,21 @@ export const ProductCard = ({ item }) => {
                         onClick={handleWishlist}
                         disabled={isWishlistUpdated}
                         aria-label={
-                            isWishlistUpdated
-                                ? "Updating wishlist"
-                                : isWishlisted
-                                    ? "Remove from wishlist"
-                                    : "Add to wishlist"
+                            isWishlisted
+                                ? "Remove from wishlist"
+                                : "Add to wishlist"
                         }
                         aria-pressed={isWishlisted}
-                        className="absolute right-3 top-3 z-10 rounded-full bg-white/90 dark:bg-gray-900/90 p-2 shadow-md border border-gray-200 dark:border-gray-600 transition hover:scale-110 hover:bg-gray-100 dark:hover:bg-gray-700 disabled:cursor-not-allowed disabled:opacity-50"
+                        className="absolute right-3 top-3 z-10 rounded-full bg-white/90 dark:bg-gray-900/90 p-2 shadow-md border border-gray-200 dark:border-gray-600 transition hover:scale-110 hover:bg-gray-100 dark:hover:bg-gray-700 disabled:cursor-not-allowed disabled:opacity-70"
                     >
-                        {isWishlistUpdated ? (
-                            <LoaderCircle
-                                size={21}
-                                className="animate-spin text-gray-500 dark:text-gray-300"
-                            />
-                        ) : (
-                            <Heart
-                                size={21}
-                                strokeWidth={2}
-                                className={
-                                    isWishlisted
-                                        ? "fill-red-500 text-red-500"
-                                        : "text-gray-500 dark:text-gray-200"
-                                }
-                            />
-                        )}
+                        <Heart
+                            size={21}
+                            strokeWidth={2}
+                            className={`transition-colors duration-200 ${isWishlisted
+                                ? "fill-red-500 text-red-500"
+                                : "text-gray-500 dark:text-gray-200"
+                                }`}
+                        />
                     </button>
 
                 </div>
