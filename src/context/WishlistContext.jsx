@@ -3,6 +3,7 @@ import {
     getWishlist,
     addToWishlist,
     removeFromWishlist,
+    clearWishlist
 } from "../services/wishlistApi";
 
 const WishlistContext = createContext(null);
@@ -12,8 +13,11 @@ export function WishlistProvider({ children }) {
     const [isWishlistLoading, setIsWishlistLoading] = useState(false);
     const [wishlistError, setWishlistError] = useState("");
     const [updatingProductIds, setUpdatingProductIds] = useState([]);
+    const [isClearingWishlist, setIsClearingWishlist] = useState(false);
 
     const inFlightProductIds = useRef(new Set());
+
+    const isClearingWishlistRef = useRef(null);
 
     // Load wishlist belonging to the logged-in user
     const loadWishlist = useCallback(async () => {
@@ -45,6 +49,10 @@ export function WishlistProvider({ children }) {
 
 
     const runWishlistUpdate = async (productId, action) => {
+
+        if (isClearingWishlistRef.current) {
+            return { blocked: true }
+        }
         // Block if this product is already locked
         if (inFlightProductIds.current.has(productId)) {
             console.log("Duplicate click blocked:", productId);
@@ -107,6 +115,32 @@ export function WishlistProvider({ children }) {
         });
     };
 
+    //Clear entire wishlist
+    const clearAllWishlistItems = async () => {
+
+        if (
+            isClearingWishlistRef.current ||
+            inFlightProductIds.current.size > 0 ||
+            wishlistItems.length === 0 
+        ) {
+            return;
+        }
+
+        isClearingWishlistRef.current = true;
+        setIsClearingWishlist(true);
+
+        try {
+            const data = await clearWishlist();
+            setWishlistItems([]);
+
+            return data;
+        } finally {
+            isClearingWishlistRef.current = false;
+            setIsClearingWishlist(false);
+        }
+
+    }
+
     // Toggle wishlist
     const toggleWishlistItems = (productId) => {
         return runWishlistUpdate(productId, async () => {
@@ -162,6 +196,7 @@ export function WishlistProvider({ children }) {
                 wishlistIds,
                 wishlistCount: wishlistItems.length,
                 isWishlistLoading,
+                isClearingWishlist,
                 updatingProductIds,
                 wishlistError,
                 loadWishlist,
@@ -169,6 +204,7 @@ export function WishlistProvider({ children }) {
                 removeWishlistItem,
                 toggleWishlistItems,
                 resetWishlist,
+                clearAllWishlistItems
             }}
         >
             {children}

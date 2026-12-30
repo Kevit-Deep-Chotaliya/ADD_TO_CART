@@ -100,3 +100,10 @@ export const removeFromWishlist = (productId) => {
         method: "DELETE"
     });
 }
+
+//Clear entire wishlist
+export const clearWishlist = () => {
+    return wishlistRequest("clear", {
+        method: "DELETE"
+    });
+}

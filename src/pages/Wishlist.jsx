@@ -1,13 +1,14 @@
-import { Heart } from "lucide-react";
+import { Heart, Trash2 } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import { useWishlist } from "../context/WishlistContext";
 import { ProductCard } from "../components/ProductCard";
+import { toast } from "react-toastify";
 
 export default function Wishlist() {
 
     const navigate = useNavigate();
 
-    const { wishlistItems, wishlistCount, isWishlistLoading, wishlistError } = useWishlist();
+    const { wishlistItems, wishlistCount, isWishlistLoading, wishlistError, isClearingWishlist, clearAllWishlistItems } = useWishlist();
 
     //Loading state
     if (isWishlistLoading) {
@@ -46,7 +47,7 @@ export default function Wishlist() {
             </div>
         );
     }
-    
+
     //Empty wishlist
     if (wishlistItems.length === 0) {
         return (
@@ -77,8 +78,28 @@ export default function Wishlist() {
         )
     }
 
-    return (
+    const handleClearWishlist = async () => {
+        const confirmed = window.confirm(
+            "Are you sure you want to remove all products from your wishlist?"
+        );
 
+        if (!confirmed) return;
+
+        try {
+            await clearAllWishlistItems();
+
+            toast.success("Wishlist cleared successfully", {
+                toastId: "wishlist-toast",
+            });
+        } catch (error) {
+            toast.error(
+                error.message || "Unable to clear wishlist",
+                { toastId: "wishlist-toast" }
+            );
+        }
+    };
+
+    return (
         <div className="mx-auto my-10 w-full px-4 xl:w-5/6">
 
             {/* Breadcrumb */}
@@ -96,7 +117,7 @@ export default function Wishlist() {
             </div>
 
             {/* Heading */}
-            <div className="mt-4 flex items-center justify-between">
+            <div className="mb-8 flex items-center justify-between gap-4">
 
                 <div>
                     <h1 className="text-2xl font-bold tracking-tight text-gray-900 dark:text-white sm:text-3xl">
@@ -108,10 +129,29 @@ export default function Wishlist() {
                     </p>
                 </div>
 
-                <Heart
-                    size={30}
-                    className="fill-red-500 text-red-500"
-                />
+                <div className="flex items-center gap-3">
+
+                    {wishlistItems.length > 0 && (
+                        <button
+                            type="button"
+                            onClick={handleClearWishlist}
+                            disabled={isClearingWishlist || isWishlistLoading}
+                            className="flex items-center gap-2 rounded-lg bg-red-100 px-4 py-2 text-sm font-semibold text-red-700 transition hover:bg-red-200 disabled:cursor-not-allowed disabled:opacity-50 dark:bg-red-950 dark:text-red-400 dark:hover:bg-red-900"
+                        >
+                            <Trash2 size={17} />
+
+                            {isClearingWishlist
+                                ? "Clearing..."
+                                : "Clear Wishlist"}
+                        </button>
+                    )}
+
+                    <Heart
+                        size={30}
+                        className="fill-red-500 text-red-500"
+                    />
+
+                </div>
 
             </div>
 
