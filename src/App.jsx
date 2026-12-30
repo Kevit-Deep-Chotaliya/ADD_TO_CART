@@ -13,6 +13,8 @@ import "react-toastify/dist/ReactToastify.css";
 import Footer from "./components/Footer";
 import PrivacyPolicy from "./pages/PrivacyPolicy";
 import TermsConditions from "./pages/TermsConditions";
+import { useWishlist } from "./context/WishlistContext";
+import Wishlist from "./pages/Wishlist";
 
 function App() {
 
@@ -25,17 +27,26 @@ function App() {
   );
 
   const { loadCart, resetCart } = useCart();
+  const { loadWishlist, resetWishlist } = useWishlist();
 
   useEffect(() => {
     if (isAuthenticated) {
+
+      //load cart
       loadCart().catch((error) => {
         console.error("cart loading failed", error);
+      })
+
+      //load wishlist
+      loadWishlist().catch((error) => {
+        console.error("wishlist loading failed", error);
       })
     }
     else {
       resetCart();
+      resetWishlist();
     }
-  }, [isAuthenticated, loadCart])
+  }, [isAuthenticated, loadCart, loadWishlist, resetWishlist])
 
 
   return (
@@ -107,6 +118,15 @@ function App() {
             element={
               isAuthenticated
                 ? <TermsConditions />
+                : <Navigate to="/login" replace />
+            }
+          />
+
+          <Route
+            path="/wishlist"
+            element={
+              isAuthenticated
+                ? <Wishlist />
                 : <Navigate to="/login" replace />
             }
           />
